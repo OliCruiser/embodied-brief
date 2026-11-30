@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://olicruiser.github.io/embodied-brief/">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C8261E'/%3E%3Cpath d='M9 9h14v3.5H13v4h8.5v3.5H13v4.5h10V28H9V9z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D92B21'/%3E%3Cpath d='M8.5 8.5h15v3.5H12.5v4h9v3.5h-9v4.5h11V28H8.5V8.5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <script>
     (function () {
       try {
@@ -24,49 +24,40 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261130-2229">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Libre+Franklin:wght@500;600;700&family=Noto+Sans+SC:wght@500;600;700&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=20261130-2325">
 </head>
 <body>
-  <a class="skip-link button-sm" href="#broadsheet">跳到正文</a>
+  <a class="skip-link" href="#broadsheet">跳到正文</a>
   <div id="read-progress" class="read-progress" aria-hidden="true"></div>
 
   <div id="page-shell">
-    <!-- 悬浮透明磨砂顶栏（居中收拢于 1280px 版心，兼容桌面与手机抽屉） -->
+    <!-- 顶部全宽建筑感导航条（0px 锐利几何，贴齐 42% 版心） -->
     <header class="masthead" id="top">
       <div class="masthead-bar">
-        <a class="brand-tile title-4" href="#top">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>具身内参</span>
-        </a>
-
-        <div class="masthead-center">
+        <a class="brand-tile" href="#top">具身内参</a>
+        <div class="masthead-rail">
           <div class="select-wrap">
             <label class="sr-only" for="issue-select">选择期号</label>
-            <select id="issue-select" class="issue-select caption-1 mono" aria-label="选择期号"></select>
-            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <select id="issue-select" class="issue-select mono" aria-label="选择期号"></select>
+            <svg class="select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
           </div>
           <nav class="nav-links" aria-label="栏目跳转">
-            <a class="title-4 nav-link" href="#leads" data-nav-section="leads">头版精要</a>
-            <a class="title-4 nav-link" href="#pulse" data-nav-section="pulse">社区风向</a>
-            <a class="title-4 nav-link" href="#radar" data-nav-section="radar">路线图谱</a>
-            <a class="title-4 nav-link" href="#wire" data-nav-section="wire">快讯底表</a>
+            <a class="nav-link" href="#leads" data-nav-section="leads">头版精要</a>
+            <a class="nav-link" href="#pulse" data-nav-section="pulse">社区风向</a>
+            <a class="nav-link" href="#radar" data-nav-section="radar">路线图谱</a>
+            <a class="nav-link" href="#wire" data-nav-section="wire">快讯底表</a>
           </nav>
         </div>
-
         <div class="masthead-actions">
           <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换浅色或深色主题" aria-pressed="false" title="切换浅色 / 深色主题">
             <span class="theme-icon" aria-hidden="true"></span>
           </button>
-          <button id="open-deck-btn" class="btn-signal button-sm" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="12" rx="2"/>
-              <path d="M8 20h8M12 16v4"/>
-            </svg>
+          <button id="open-deck-btn" class="btn-signal" type="button">
             <span>晨读幻灯</span>
-            <kbd class="kbd-chip mono hide-sm">Space</kbd>
+            <span class="mono hide-sm">· Space</span>
           </button>
           <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
             <span class="menu-lines" aria-hidden="true">
@@ -78,61 +69,62 @@
       </div>
     </header>
 
-    <!-- 全屏移动抽屉导航（<= 960px） -->
+    <!-- 移动端单层抽屉（单容器整体入场，菜单项零错峰延迟） -->
     <div id="mobile-drawer" class="mobile-drawer" hidden aria-modal="true" role="dialog" aria-label="移动端导航菜单">
       <div class="drawer-inner">
         <div class="drawer-group">
-          <p class="caption-3 drawer-label">期号切换</p>
+          <p class="drawer-label">期号切换</p>
           <div class="select-wrap drawer-select-wrap">
             <label class="sr-only" for="mobile-issue-select">选择期号</label>
-            <select id="mobile-issue-select" class="issue-select caption-1 mono" aria-label="移动端选择期号"></select>
-            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <select id="mobile-issue-select" class="issue-select mono" aria-label="移动端选择期号"></select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
           </div>
         </div>
 
         <nav class="drawer-nav" aria-label="移动端栏目跳转">
-          <a class="heading-5 drawer-link" href="#leads" data-nav-section="leads" style="--stagger-idx: 0">头版精要</a>
-          <a class="heading-5 drawer-link" href="#pulse" data-nav-section="pulse" style="--stagger-idx: 1">社区风向</a>
-          <a class="heading-5 drawer-link" href="#radar" data-nav-section="radar" style="--stagger-idx: 2">路线图谱</a>
-          <a class="heading-5 drawer-link" href="#wire" data-nav-section="wire" style="--stagger-idx: 3">快讯底表</a>
+          <a class="drawer-link" href="#leads" data-nav-section="leads">头版精要</a>
+          <a class="drawer-link" href="#pulse" data-nav-section="pulse">社区风向</a>
+          <a class="drawer-link" href="#radar" data-nav-section="radar">路线图谱</a>
+          <a class="drawer-link" href="#wire" data-nav-section="wire">快讯底表</a>
         </nav>
 
         <div class="drawer-footer">
-          <button id="drawer-theme-btn" class="btn-secondary button-md" type="button">切换深浅模式</button>
-          <button id="drawer-deck-btn" class="btn-signal button-md" type="button">进入晨读幻灯</button>
+          <button id="drawer-theme-btn" class="btn-secondary" type="button">切换到深色模式</button>
+          <button id="drawer-deck-btn" class="btn-signal" type="button">进入晨读幻灯</button>
         </div>
       </div>
     </div>
 
     <main id="broadsheet">
-      <!-- 首屏：6x2 论文原图视觉证明 + 42% 中轴巨幅判断标题 + 单一主 CTA -->
+      <!-- 首屏：6x2 边缘无框马赛克画带 + 42% 中轴判断标题 -->
       <section class="hero-band" aria-label="今日封面">
         <div id="hero-mosaic" class="hero-mosaic"></div>
         <div class="wrap hero-statement axis-grid">
-          <div class="axis-left hero-left">
-            <p id="editor-deck" class="standfirst title-1"></p>
-            <p id="issue-meta" class="meta-line caption-1 mono"></p>
-            <p id="hero-proof" class="proof-line caption-2 mono"></p>
+          <div class="axis-left">
+            <div class="hero-copy-block">
+              <p id="editor-deck" class="standfirst"></p>
+              <p id="issue-meta" class="meta-line mono"></p>
+            </div>
             <div class="hero-cta-row">
-              <button id="hero-deck-btn" class="btn-signal button-md" type="button">
+              <button id="hero-deck-btn" class="btn-signal btn-hero" type="button">
                 <span>开启五分钟晨读幻灯</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
               </button>
-              <a class="quiet-link button-md" href="#leads">先看今日头版</a>
+              <a class="quiet-link" href="#leads">先看今日头版</a>
             </div>
           </div>
-          <div class="axis-right hero-right">
-            <h1 id="editor-headline" class="display-h1 heading-1"></h1>
+          <div class="axis-right">
+            <h1 id="editor-headline" class="display-h1"></h1>
           </div>
         </div>
       </section>
 
-      <!-- 头版重磅（42% 中轴对页，第一篇主底、第二篇次级底整段切换） -->
-      <section class="leads-band reveal-section" id="leads" aria-label="头版重磅">
+      <!-- 头版重磅（42% 中轴对页，第一篇白底、第二篇纸面灰整段切换） -->
+      <section class="leads-band" id="leads" aria-label="头版重磅">
         <div id="lead-container">
           <div class="lead-band">
             <div class="wrap axis-grid skeleton-grid" aria-busy="true" aria-label="正在加载今日头版">
@@ -150,49 +142,37 @@
         </div>
       </section>
 
-      <!-- 强制逐词滚动揭晓宣言区（B11 Tagline Reveal） -->
-      <section class="tagline-band" id="tagline-reveal" aria-label="阅读准则">
-        <div class="wrap">
-          <div class="tagline-inner">
-            <h2 class="tagline-copy heading-2" id="tagline-text" data-lines="每天五分钟扫清真机与开源|把算力留给值得精读的那一篇">
-              每天五分钟扫清真机与开源<br>把算力留给值得精读的那一篇
-            </h2>
-            <p class="tagline-sub caption-1">每篇只回答卡在哪、赌什么、吃与吐三件事，原图直接裁自论文前四页，所有代码外链均经自动实测。</p>
-          </div>
-        </div>
-      </section>
-
       <!-- 深黑反转篇章：左侧固定大标，右侧流式社区对比 -->
-      <section class="section-dark reveal-section" id="pulse">
+      <section class="section-dark" id="pulse">
         <div class="wrap axis-grid">
           <div class="axis-left dark-sticky">
-            <h2 class="section-h2 heading-2 on-dark">社区在吵什么，论文真解了什么</h2>
-            <p id="pulse-status-note" class="body-3 body-muted on-dark-muted"></p>
-            <p class="caption-2 small-note on-dark-surface">信源透明口径：内置浏览器已登录小红书时直接巡检热门与最新笔记；未登录时交叉公开检索与 Hugging Face Daily Papers 社区投票。</p>
+            <h2 class="section-h2 on-dark">社区在吵什么，论文真解了什么</h2>
+            <p id="pulse-status-note" class="body-muted on-dark-muted"></p>
+            <p class="small-note on-dark-surface">信源透明口径：内置浏览器已登录小红书时直接巡检热门与最新笔记；未登录时交叉公开检索与 Hugging Face Daily Papers 社区投票。</p>
           </div>
           <div id="pulse-container" class="axis-right pulse-stack"></div>
         </div>
       </section>
 
       <!-- 路线精选图谱（桌面端：左侧 42% 固定放大画框，右侧 58% 交互索引列表） -->
-      <section class="section-light reveal-section" id="radar">
+      <section class="section-light" id="radar">
         <div class="wrap">
           <div class="axis-grid radar-header">
             <div class="axis-left">
-              <h2 class="section-h2 heading-2">路线精选图谱</h2>
-              <p id="radar-count-note" class="caption-2 muted-text"></p>
+              <h2 class="section-h2">路线精选图谱</h2>
+              <p id="radar-count-note" class="small-note muted-text"></p>
             </div>
             <div class="axis-right radar-controls">
               <div id="route-filters" class="route-filters" role="group" aria-label="按技术路线筛选"></div>
               <div class="search-field">
-                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"/>
                   <path d="M21 21l-4.35-4.35"/>
                 </svg>
                 <label class="sr-only" for="radar-search">关键词过滤</label>
-                <input id="radar-search" class="search-input body-6" type="search" placeholder="筛选模型、机构、硬件或关键词">
+                <input id="radar-search" class="search-input" type="search" placeholder="筛选模型、机构、硬件或关键词">
                 <button id="radar-search-clear" class="search-clear" type="button" aria-label="清空搜索关键词" hidden>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
                     <path d="M18 6L6 18M6 6l12 12"/>
                   </svg>
                 </button>
@@ -207,21 +187,21 @@
         </div>
       </section>
 
-      <!-- 当日全量快讯底表 -->
-      <section class="section-tint reveal-section" id="wire">
+      <!-- 当日全量快讯底表（暖灰纸面全宽底色 + 真实语义数据表） -->
+      <section class="section-tint" id="wire">
         <div class="wrap axis-grid">
           <div class="axis-left">
-            <h2 class="section-h2 heading-2">当日全量快讯</h2>
-            <p class="caption-2 muted-text">未入大图精选的同批次 arXiv 具身相关新文，一表扫清不漏线。</p>
+            <h2 class="section-h2">当日全量快讯</h2>
+            <p class="small-note muted-text">未入大图精选的同批次 arXiv 具身相关新文，一表扫清不漏线。</p>
           </div>
           <div class="axis-right wire-table-wrap">
             <table class="wire-table">
               <thead>
                 <tr>
-                  <th scope="col" class="caption-3">路线</th>
-                  <th scope="col" class="caption-3">论文与机构</th>
-                  <th scope="col" class="caption-3">一句话实质</th>
-                  <th scope="col" class="caption-3 num-col">入口</th>
+                  <th scope="col">路线</th>
+                  <th scope="col">论文与机构</th>
+                  <th scope="col">一句话实质</th>
+                  <th scope="col" class="num-col">入口</th>
                 </tr>
               </thead>
               <tbody id="wire-tbody"></tbody>
@@ -237,15 +217,15 @@
         <div class="footer-wordmark">EMBODIED BRIEF</div>
         <div class="axis-grid footer-meta-grid">
           <div class="axis-left footer-left">
-            <p id="footer-window" class="caption-1 on-dark-muted"></p>
-            <p class="caption-2 on-dark-muted">快捷键：Space 打开晨读，← / → 翻页，G 呼出目录，Esc 返回。</p>
+            <p id="footer-window" class="small-note on-dark-muted mono"></p>
+            <p class="small-note on-dark-muted">快捷键：Space 打开晨读，← / → 翻页，G 呼出目录，Esc 返回。</p>
           </div>
           <div class="axis-right footer-right">
-            <p class="caption-1 on-dark-muted">看中哪篇，点击任意条目的「复制精读口令」即可交由 /kelip-paper-reading 六站精读。</p>
+            <p class="small-note on-dark-muted">看中哪篇，点击任意条目的「复制精读口令」即可交由 /kelip-paper-reading 六站精读。</p>
             <div class="footer-actions">
-              <button id="footer-deck-btn" class="btn-signal button-md" type="button">打开晨读幻灯</button>
-              <a class="btn-dark-ghost button-md" href="#top">回到封面</a>
-              <a class="quiet-link on-dark-muted button-md" href="https://github.com/OliCruiser/embodied-brief" target="_blank" rel="noopener">GitHub Pages 仓库</a>
+              <button id="footer-deck-btn" class="btn-signal" type="button">打开晨读幻灯</button>
+              <a class="btn-dark-ghost" href="#top">回到封面</a>
+              <a class="quiet-link on-dark-muted" href="https://github.com/OliCruiser/embodied-brief" target="_blank" rel="noopener">GitHub Pages 仓库</a>
             </div>
           </div>
         </div>
@@ -255,31 +235,31 @@
 
   <!-- 原图放大灯箱 -->
   <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="论文原图放大预览">
-    <button id="lightbox-close" class="lightbox-close button-sm" type="button">关闭 · Esc</button>
+    <button id="lightbox-close" class="lightbox-close" type="button">关闭 · Esc</button>
     <figure class="lightbox-figure">
       <div class="lightbox-mat">
         <img id="lightbox-img" src="" alt="">
       </div>
-      <figcaption id="lightbox-cap" class="caption-1"></figcaption>
+      <figcaption id="lightbox-cap"></figcaption>
     </figure>
   </div>
 
-  <!-- 晨读幻灯模式 (1920x1080 缩放舞台，双色票同步) -->
+  <!-- 晨读幻灯模式 (1920x1080 缩放舞台) -->
   <div id="deck-overlay" class="deck-overlay" hidden aria-modal="true" role="dialog" aria-label="晨读幻灯模式">
     <div id="deck-stage"></div>
     <div class="deck-controls">
-      <button id="deck-nav-btn" class="deck-ctrl-btn button-sm" type="button">目录 · G</button>
-      <button id="deck-prev-btn" class="deck-ctrl-btn button-sm" type="button" aria-label="上一页">←</button>
-      <span id="deck-counter" class="deck-counter caption-3 mono">1 / 1</span>
-      <button id="deck-next-btn" class="deck-ctrl-btn button-sm" type="button" aria-label="下一页">→</button>
-      <button id="deck-exit-btn" class="deck-ctrl-btn deck-exit button-sm" type="button">退出 · Esc</button>
+      <button id="deck-nav-btn" class="deck-ctrl-btn" type="button">目录 · G</button>
+      <button id="deck-prev-btn" class="deck-ctrl-btn" type="button" aria-label="上一页">←</button>
+      <span id="deck-counter" class="deck-counter mono">1 / 1</span>
+      <button id="deck-next-btn" class="deck-ctrl-btn" type="button" aria-label="下一页">→</button>
+      <button id="deck-exit-btn" class="deck-ctrl-btn deck-exit" type="button">退出 · Esc</button>
     </div>
     <div id="deck-toc" class="deck-toc" hidden></div>
   </div>
 
-  <div id="toast" class="toast caption-1" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="issues/manifest.js?v=20261130-2229"></script>
-  <script src="assets/app.js?v=20261130-2229"></script>
+  <script src="issues/manifest.js?v=20261130-2325"></script>
+  <script src="assets/app.js?v=20261130-2325"></script>
 </body>
 </html>
