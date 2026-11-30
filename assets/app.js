@@ -8,6 +8,17 @@
   let ACTIVE_RADAR_ID = "";
   let DECK_SLIDES = [];
   let DECK_INDEX = 0;
+  let TAGLINE_WORDS = [];
+  let SCROLL_RAF = 0;
+
+  const ICONS = {
+    sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`,
+    copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+    check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`,
+    arrowUpRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`,
+    reset: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  };
 
   window.__registerBriefIssue = function (dateStr, payload) {
     ISSUE_CACHE[dateStr] = payload;
@@ -32,19 +43,84 @@
     }, 2400);
   }
 
-  function copyReadingPrompt(arxivId) {
-    const cmd = `/kelip-paper-reading https://arxiv.org/abs/${arxivId}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cmd).then(
-        () => showToast(`已复制精读口令：${arxivId}`),
-        () => fallbackCopy(cmd, arxivId)
-      );
-    } else {
-      fallbackCopy(cmd, arxivId);
+  /* 双模式主题初始化与切换 */
+  function applyTheme(mode, persist) {
+    const theme = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#181818" : "#FFFFFF");
+    }
+
+    const btn = document.getElementById("theme-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+      btn.setAttribute("aria-label", theme === "dark" ? "切换到浅色主题" : "切换到深色主题");
+      const iconHost = btn.querySelector(".theme-icon");
+      if (iconHost) {
+        iconHost.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
+      }
+    }
+
+    const drawerBtn = document.getElementById("drawer-theme-btn");
+    if (drawerBtn) {
+      drawerBtn.textContent = theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem("brief_theme", theme);
+      } catch (_) {}
     }
   }
 
-  function fallbackCopy(text, label) {
+  function initTheme() {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("theme");
+    let saved = "";
+    try {
+      saved = window.localStorage.getItem("brief_theme") || "";
+    } catch (_) {}
+    const initial = q === "dark" || q === "light" ? q : saved === "dark" || saved === "light" ? saved : "light";
+    applyTheme(initial, false);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(current === "dark" ? "light" : "dark", true);
+  }
+
+  function markButtonCopied(btn) {
+    if (!btn) return;
+    const prevHtml = btn.dataset.origHtml || btn.innerHTML;
+    btn.dataset.origHtml = prevHtml;
+    btn.classList.add("is-copied");
+    const isWire = btn.classList.contains("wire-copy-btn");
+    btn.innerHTML = `${ICONS.check}<span>${isWire ? "已复制" : "已复制口令"}</span>`;
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.classList.remove("is-copied");
+      btn.innerHTML = prevHtml;
+    }, 1800);
+  }
+
+  function copyReadingPrompt(arxivId, triggerBtn) {
+    const cmd = `/kelip-paper-reading https://arxiv.org/abs/${arxivId}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).then(
+        () => {
+          markButtonCopied(triggerBtn);
+          showToast(`已复制精读口令 · ${arxivId}`);
+        },
+        () => fallbackCopy(cmd, arxivId, triggerBtn)
+      );
+    } else {
+      fallbackCopy(cmd, arxivId, triggerBtn);
+    }
+  }
+
+  function fallbackCopy(text, label, triggerBtn) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
@@ -53,9 +129,10 @@
     ta.select();
     try {
       document.execCommand("copy");
-      showToast(`已复制精读口令：${label}`);
+      markButtonCopied(triggerBtn);
+      showToast(`已复制精读口令 · ${label}`);
     } catch (_) {
-      showToast(`请手动复制：${text}`);
+      showToast(`请手动复制 · ${text}`);
     }
     document.body.removeChild(ta);
   }
@@ -66,31 +143,62 @@
     }
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `issues/${encodeURIComponent(dateStr)}.js?v=20261130-2114`;
+      s.src = `issues/${encodeURIComponent(dateStr)}.js?v=20261130-2229`;
       s.onload = () => {
         if (ISSUE_CACHE[dateStr]) resolve(ISSUE_CACHE[dateStr]);
-        else reject(new Error(`Issue ${dateStr} missing registration`));
+        else reject(new Error(`期号 ${dateStr} 数据注册缺失，请重新运行 build_site.py。`));
       };
-      s.onerror = () => reject(new Error(`Failed to load issues/${dateStr}.js`));
+      s.onerror = () => reject(new Error(`加载 issues/${dateStr}.js 失败，请检查文件是否存在。`));
       document.head.appendChild(s);
     });
   }
 
   function buildPaperActions(p) {
     const out = [
-      `<button class="btn-ink" type="button" data-copy-id="${esc(p.arxiv_id)}">复制精读口令</button>`,
-      `<a class="quiet-link" href="${esc(p.abs_url)}" target="_blank" rel="noopener">arXiv</a>`,
-      `<a class="quiet-link" href="${esc(p.pdf_url || p.abs_url)}" target="_blank" rel="noopener">PDF</a>`,
+      `<button class="btn-ink button-sm" type="button" data-copy-id="${esc(p.arxiv_id)}">${ICONS.copy}<span>复制精读口令</span></button>`,
+      `<a class="quiet-link button-sm" href="${esc(p.abs_url)}" target="_blank" rel="noopener"><span>arXiv</span>${ICONS.arrowUpRight}</a>`,
+      `<a class="quiet-link button-sm" href="${esc(p.pdf_url || p.abs_url)}" target="_blank" rel="noopener"><span>PDF</span>${ICONS.arrowUpRight}</a>`,
     ];
     if (p.code_url) {
-      out.push(`<a class="quiet-link" href="${esc(p.code_url)}" target="_blank" rel="noopener">Code</a>`);
+      out.push(`<a class="quiet-link button-sm" href="${esc(p.code_url)}" target="_blank" rel="noopener"><span>Code</span>${ICONS.arrowUpRight}</a>`);
     } else if (p.project_url) {
-      out.push(`<a class="quiet-link" href="${esc(p.project_url)}" target="_blank" rel="noopener">主页</a>`);
+      out.push(`<a class="quiet-link button-sm" href="${esc(p.project_url)}" target="_blank" rel="noopener"><span>主页</span>${ICONS.arrowUpRight}</a>`);
     }
     return out.join("");
   }
 
-  /* 1. 封面 6x2 马赛克画带与双行遮罩标题 */
+  function formatHeroHeadlineLines(raw) {
+    const clean = String(raw || "").trim().replace(/[。.]+$/, "");
+    const colonIdx = clean.indexOf("：");
+    let lines = colonIdx > 0 && colonIdx < clean.length - 2
+      ? [clean.slice(0, colonIdx + 1), clean.slice(colonIdx + 1).trim()]
+      : [clean];
+
+    const out = [];
+    lines.forEach((seg) => {
+      if (seg.length <= 11) {
+        out.push(seg);
+        return;
+      }
+      const splitTokens = ["，", "决定", "让", "把", "与"];
+      let cut = -1;
+      for (const tok of splitTokens) {
+        const idx = seg.indexOf(tok, 4);
+        if (idx > 3 && idx <= 10) {
+          cut = tok === "，" ? idx + 1 : idx;
+          break;
+        }
+      }
+      if (cut > 0 && cut < seg.length - 2) {
+        out.push(seg.slice(0, cut).trim(), seg.slice(cut).trim());
+      } else {
+        out.push(seg);
+      }
+    });
+    return out;
+  }
+
+  /* 1. 封面 6x2 马赛克画带与双行渐变标题 */
   function renderHero(issue) {
     const all = [...(issue.lead_papers || []), ...(issue.radar_papers || [])];
     const figs = all.slice(0, 4);
@@ -108,25 +216,25 @@
     }
     if (figs[1]) {
       cells.push(`
-        <div class="mosaic-cell mosaic-fig alt-tone" role="button" tabindex="0" data-lightbox-src="${esc(figs[1].fig_path)}" data-lightbox-cap="${esc(figs[1].verdict_title)}">
+        <div class="mosaic-cell mosaic-fig" role="button" tabindex="0" data-lightbox-src="${esc(figs[1].fig_path)}" data-lightbox-cap="${esc(figs[1].verdict_title)}">
           <img src="${esc(figs[1].fig_path)}" alt="${esc(figs[1].title)}">
         </div>`);
     }
     cells.push(`
       <div class="mosaic-cell mosaic-ink">
-        <div class="mosaic-stat-num">${totalFeatured} 篇精选 · ${totalWire} 条快讯</div>
-        <p class="mosaic-label">${esc(issue.route_focus)}</p>
+        <div class="mosaic-stat-num heading-5 mono">${totalFeatured} 篇精选 · ${totalWire} 条快讯</div>
+        <p class="mosaic-label caption-2">${esc(issue.route_focus)}</p>
       </div>`);
 
     cells.push(`
       <div class="mosaic-cell mosaic-accent">
-        <div class="mosaic-stat-num">${esc(issue.date)}</div>
-        <p class="mosaic-label">${esc(issue.issue_no)} · 按 Space 进入晨读</p>
+        <div class="mosaic-stat-num heading-5 mono">${esc(issue.date)}</div>
+        <p class="mosaic-label caption-2">${esc(issue.issue_no)} · 按 Space 进入晨读</p>
       </div>`);
 
     if (figs[2]) {
       cells.push(`
-        <div class="mosaic-cell mosaic-fig alt-tone hide-sm" role="button" tabindex="0" data-lightbox-src="${esc(figs[2].fig_path)}" data-lightbox-cap="${esc(figs[2].verdict_title)}">
+        <div class="mosaic-cell mosaic-fig hide-sm" role="button" tabindex="0" data-lightbox-src="${esc(figs[2].fig_path)}" data-lightbox-cap="${esc(figs[2].verdict_title)}">
           <img src="${esc(figs[2].fig_path)}" alt="${esc(figs[2].title)}">
         </div>`);
     }
@@ -141,13 +249,20 @@
 
     document.getElementById("editor-deck").textContent = issue.editor_deck;
     document.getElementById("issue-meta").textContent = `${issue.issue_no} · 焦点：${issue.route_focus}`;
+    const proofEl = document.getElementById("hero-proof");
+    if (proofEl) {
+      proofEl.textContent = `${totalFeatured} 篇精筛 · ${totalWire} 条快讯 · 开源链接自动实测`;
+    }
 
     const h1 = document.getElementById("editor-headline");
     h1.classList.remove("is-revealed");
-    h1.innerHTML = `<span class="mask-wrap"><span class="mask-inner">${esc(issue.editor_headline)}</span></span>`;
+    const lines = formatHeroHeadlineLines(issue.editor_headline);
+    h1.innerHTML = lines
+      .map((line) => `<span class="mask-wrap"><span class="mask-inner">${esc(line)}</span></span>`)
+      .join("");
   }
 
-  /* 2. 头版重磅（42% 中轴对页） */
+  /* 2. 头版重磅 */
   function renderLeads(issue) {
     const container = document.getElementById("lead-container");
     const leads = issue.lead_papers || [];
@@ -158,31 +273,31 @@
           <article class="lead-band${tintClass}">
             <div class="wrap axis-grid">
               <div class="axis-left">
-                <p class="paper-meta">${esc(p.route)} · ${esc(p.affiliation)}</p>
-                <p class="paper-submeta">arXiv:${esc(p.arxiv_id)} · ${esc(p.grounding)} · ${esc(p.code_status)}</p>
+                <p class="paper-meta title-4">${esc(p.route)} · ${esc(p.affiliation)}</p>
+                <p class="paper-submeta caption-2 mono">arXiv:${esc(p.arxiv_id)} · ${esc(p.grounding)} · ${esc(p.code_status)}</p>
                 <div class="action-row">${buildPaperActions(p)}</div>
               </div>
               <div class="axis-right">
-                <h2 class="lead-h2">${esc(p.verdict_title)}</h2>
-                <p class="orig-title">${esc(p.title)}</p>
+                <h2 class="lead-h2 heading-3">${esc(p.verdict_title)}</h2>
+                <p class="orig-title caption-1">${esc(p.title)}</p>
                 <div class="triage-grid">
                   <div class="triage-item">
-                    <p class="triage-k">卡在哪</p>
-                    <p class="triage-v">${esc(p.pain)}</p>
+                    <p class="triage-k caption-3">卡在哪</p>
+                    <p class="triage-v body-6">${esc(p.pain)}</p>
                   </div>
                   <div class="triage-item">
-                    <p class="triage-k">赌什么</p>
-                    <p class="triage-v">${esc(p.bet)}</p>
+                    <p class="triage-k caption-3">赌什么</p>
+                    <p class="triage-v body-6">${esc(p.bet)}</p>
                   </div>
                   <div class="triage-item">
-                    <p class="triage-k">吃与吐</p>
-                    <p class="triage-v">${esc(p.io_spec)}</p>
+                    <p class="triage-k caption-3">吃与吐</p>
+                    <p class="triage-v body-6">${esc(p.io_spec)}</p>
                   </div>
                 </div>
                 <div class="paper-plate shutter-target" role="button" tabindex="0" data-lightbox-src="${esc(p.fig_path)}" data-lightbox-cap="${esc(p.verdict_title)}">
                   <img src="${esc(p.fig_path)}" alt="${esc(p.title)}">
                 </div>
-                <p class="fig-guide">${esc(p.fig_guide)}</p>
+                <p class="fig-guide caption-2">${esc(p.fig_guide)}</p>
               </div>
             </div>
           </article>`;
@@ -203,22 +318,22 @@
       .map(
         (c) => `
         <article class="pulse-row">
-          <div class="pulse-meta">
+          <div class="pulse-meta caption-2">
             <span>${esc(c.platform_source)}</span>
-            <span>${esc(c.heat_label || "")}</span>
+            <span class="mono">${esc(c.heat_label || "")}</span>
           </div>
-          <h3 class="pulse-h3">${esc(c.topic_title)}</h3>
+          <h3 class="pulse-h3 heading-5">${esc(c.topic_title)}</h3>
           <div class="pulse-cols">
             <div>
-              <p class="pulse-col-label">社区讨论重点</p>
-              <p class="pulse-p">${esc(c.hot_take)}</p>
+              <p class="pulse-col-label caption-3">社区讨论重点</p>
+              <p class="pulse-p body-3">${esc(c.hot_take)}</p>
             </div>
             <div>
-              <p class="pulse-col-label">内参冷思考</p>
-              <p class="pulse-p">${esc(c.sober_note)}</p>
+              <p class="pulse-col-label caption-3">内参冷思考</p>
+              <p class="pulse-p body-3">${esc(c.sober_note)}</p>
             </div>
           </div>
-          ${c.source_url ? `<a class="quiet-link on-dark-muted" href="${esc(c.source_url)}" target="_blank" rel="noopener">查看原文或检索线索</a>` : ""}
+          ${c.source_url ? `<a class="quiet-link button-sm on-dark-muted" href="${esc(c.source_url)}" target="_blank" rel="noopener"><span>查看原文或检索线索</span>${ICONS.arrowUpRight}</a>` : ""}
         </article>`
       )
       .join("");
@@ -240,17 +355,17 @@
   function renderPreviewPane(paper) {
     const pane = document.getElementById("specimen-preview");
     if (!paper) {
-      pane.innerHTML = `<p class="small-note muted-text">暂无匹配条目，请切换筛选条件。</p>`;
+      pane.innerHTML = `<p class="caption-2 muted-text">暂无匹配条目，请切换筛选条件或重置搜索。</p>`;
       return;
     }
     pane.innerHTML = `
       <div class="preview-mat" role="button" tabindex="0" data-lightbox-src="${esc(paper.fig_path)}" data-lightbox-cap="${esc(paper.verdict_title)}">
         <img src="${esc(paper.fig_path)}" alt="${esc(paper.title)}">
       </div>
-      <p class="fig-guide">${esc(paper.fig_guide)}</p>
+      <p class="fig-guide caption-2">${esc(paper.fig_guide)}</p>
       <div class="preview-spec-list">
-        <p class="preview-spec-item"><strong>吃与吐：</strong>${esc(paper.io_spec)}</p>
-        <p class="preview-spec-item"><strong>真机与开源：</strong>${esc(paper.grounding)} · ${esc(paper.code_status)}</p>
+        <p class="preview-spec-item body-6"><strong>吃与吐：</strong>${esc(paper.io_spec)}</p>
+        <p class="preview-spec-item body-6"><strong>真机与开源：</strong>${esc(paper.grounding)} · ${esc(paper.code_status)}</p>
       </div>
       <div class="action-row">${buildPaperActions(paper)}</div>`;
   }
@@ -263,7 +378,7 @@
     document.getElementById("route-filters").innerHTML = routes
       .map(
         (r) =>
-          `<button class="filter-btn${r === ACTIVE_ROUTE ? " is-active" : ""}" type="button" data-route="${esc(r)}">${esc(r)}</button>`
+          `<button class="filter-btn button-sm${r === ACTIVE_ROUTE ? " is-active" : ""}" type="button" data-route="${esc(r)}" aria-pressed="${String(r === ACTIVE_ROUTE)}">${esc(r)}</button>`
       )
       .join("");
   }
@@ -279,7 +394,12 @@
     if (!filtered.length) {
       ACTIVE_RADAR_ID = "";
       renderPreviewPane(null);
-      container.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配论文，请切换路线或清空关键词。</div>`;
+      container.innerHTML = `
+        <div class="empty-state">
+          <h3 class="empty-state-title heading-6">当前筛选条件下没有匹配论文</h3>
+          <p class="empty-state-desc body-6">你可以切换技术路线标签，或一键恢复全部精选条目。</p>
+          <button class="btn-secondary button-sm" type="button" data-reset-radar>${ICONS.reset}<span>重置路线与关键词</span></button>
+        </div>`;
       return;
     }
 
@@ -291,19 +411,22 @@
 
     container.innerHTML = filtered
       .map((p) => {
-        const isActive = p.arxiv_id === ACTIVE_RADAR_ID ? " is-active" : "";
+        const isActive = p.arxiv_id === ACTIVE_RADAR_ID;
         return `
-          <article class="index-item${isActive}" data-radar-id="${esc(p.arxiv_id)}">
-            <p class="paper-submeta">${esc(p.route)} · ${esc(p.affiliation)} · arXiv:${esc(p.arxiv_id)}</p>
-            <h3 class="index-h3">${esc(p.verdict_title)}</h3>
-            <p class="triage-v"><strong>卡在哪：</strong>${esc(p.pain)} <strong>赌什么：</strong>${esc(p.bet)}</p>
+          <article class="index-item${isActive ? " is-active" : ""}" data-radar-id="${esc(p.arxiv_id)}" tabindex="0">
+            <div class="index-item-head">
+              <p class="paper-submeta caption-2 mono" style="margin:0">${esc(p.route)} · ${esc(p.affiliation)} · arXiv:${esc(p.arxiv_id)}</p>
+              <span class="index-active-pill caption-3" aria-hidden="${String(!isActive)}">预览中</span>
+            </div>
+            <h3 class="index-h3 heading-5">${esc(p.verdict_title)}</h3>
+            <p class="triage-v body-6"><strong>卡在哪：</strong>${esc(p.pain)} <strong>赌什么：</strong>${esc(p.bet)}</p>
             <div class="index-inline-media">
               <div class="preview-mat" role="button" tabindex="0" data-lightbox-src="${esc(p.fig_path)}" data-lightbox-cap="${esc(p.verdict_title)}">
                 <img src="${esc(p.fig_path)}" alt="${esc(p.title)}">
               </div>
-              <p class="fig-guide">${esc(p.fig_guide)}</p>
-              <p class="preview-spec-item"><strong>吃与吐：</strong>${esc(p.io_spec)}</p>
-              <p class="preview-spec-item"><strong>落地边界：</strong>${esc(p.grounding)} · ${esc(p.code_status)}</p>
+              <p class="fig-guide caption-2">${esc(p.fig_guide)}</p>
+              <p class="preview-spec-item body-6"><strong>吃与吐：</strong>${esc(p.io_spec)}</p>
+              <p class="preview-spec-item body-6"><strong>落地边界：</strong>${esc(p.grounding)} · ${esc(p.code_status)}</p>
               <div class="action-row">${buildPaperActions(p)}</div>
             </div>
           </article>`;
@@ -318,16 +441,16 @@
       .map(
         (w) => `
         <tr>
-          <td class="wire-route">${esc(w.route)}</td>
+          <td class="wire-route title-4">${esc(w.route)}</td>
           <td>
-            <span class="wire-title">${esc(w.title)}</span>
-            <span class="wire-org">${esc(w.affiliation_or_authors || "")} · arXiv:${esc(w.arxiv_id)}</span>
+            <span class="wire-title body-4">${esc(w.title)}</span>
+            <span class="wire-org caption-2 mono">${esc(w.affiliation_or_authors || "")} · arXiv:${esc(w.arxiv_id)}</span>
           </td>
-          <td>${esc(w.one_liner)}</td>
+          <td class="body-6">${esc(w.one_liner)}</td>
           <td class="num-col">
             <div class="wire-actions">
-              <button class="wire-copy-btn" type="button" data-copy-id="${esc(w.arxiv_id)}">复制精读</button>
-              <a href="${esc(w.abs_url)}" target="_blank" rel="noopener">摘要</a>
+              <button class="wire-copy-btn button-sm" type="button" data-copy-id="${esc(w.arxiv_id)}">${ICONS.copy}<span>复制精读</span></button>
+              <a class="quiet-link button-sm" href="${esc(w.abs_url)}" target="_blank" rel="noopener"><span>摘要</span>${ICONS.arrowUpRight}</a>
             </div>
           </td>
         </tr>`
@@ -377,36 +500,36 @@
       <section class="deck-slide deck-cover" data-title="封面：今日风向总判断">
         <div class="deck-cover-left">
           <div class="deck-cover-head">
-            <span class="deck-issue-stamp">${esc(issue.issue_no)} · EMBODIED BRIEF</span>
-            <span class="deck-cover-focus">${esc(issue.route_focus)}</span>
+            <span class="deck-issue-stamp title-1 mono">${esc(issue.issue_no)} · EMBODIED BRIEF</span>
+            <span class="deck-cover-focus title-1">${esc(issue.route_focus)}</span>
           </div>
           <div class="deck-cover-main">
             <h1 class="deck-cover-h1">${esc(issue.editor_headline)}</h1>
-            <p class="deck-cover-sub">${esc(issue.editor_deck)}</p>
+            <p class="deck-cover-sub heading-5">${esc(issue.editor_deck)}</p>
           </div>
-          <div class="deck-cover-foot">
+          <div class="deck-cover-foot title-1 mono">
             <span>${allPapers.length} 篇核心大图 · ${(issue.wire_papers || []).length} 条快讯 · ${pulse.length} 条社区风向</span>
             <span class="deck-cover-cta">按 → 或 Space 进入晨读</span>
           </div>
         </div>
         <div class="deck-cover-right">
           <div class="deck-agenda-head">
-            <span>本期速览目录</span>
-            <span class="deck-agenda-hint">点击直达该页</span>
+            <span class="heading-6">本期速览目录</span>
+            <span class="deck-agenda-hint body-2">点击直达该页</span>
           </div>
           <div class="deck-agenda-list">
             ${allPapers
               .map(
                 (p, idx) => `
               <button class="deck-agenda-item ${idx < leadCount ? "is-lead" : ""}" type="button" data-slide-idx="${idx + 1}">
-                <span class="deck-agenda-meta">${idx < leadCount ? "头版" : "路线"} · ${esc(p.route)} · ${esc(p.affiliation)}</span>
-                <span class="deck-agenda-title">${esc(p.verdict_title)}</span>
+                <span class="deck-agenda-meta body-4 mono">${idx < leadCount ? "头版" : "路线"} · ${esc(p.route)} · ${esc(p.affiliation)}</span>
+                <span class="deck-agenda-title title-1">${esc(p.verdict_title)}</span>
               </button>`
               )
               .join("")}
             <button class="deck-agenda-item is-pulse" type="button" data-slide-idx="${allPapers.length + 1}">
-              <span class="deck-agenda-meta">社区风向 · 舆论 vs 论文</span>
-              <span class="deck-agenda-title">社区在吵什么，论文真解了什么</span>
+              <span class="deck-agenda-meta body-4">社区风向 · 舆论与论文对照</span>
+              <span class="deck-agenda-title title-1">社区在吵什么，论文真解了什么</span>
             </button>
           </div>
         </div>
@@ -415,37 +538,37 @@
     allPapers.forEach((p) => {
       slides.push(`
         <section class="deck-slide" data-title="${esc(p.verdict_title)}">
-          <div class="deck-meta">
+          <div class="deck-meta title-1 mono">
             <span><span class="acc">${esc(p.route)}</span> · ${esc(p.affiliation)} · arXiv:${esc(p.arxiv_id)}</span>
             <span>${esc(p.grounding)} · ${esc(p.code_status)}</span>
           </div>
-          <h2 class="deck-h1">${esc(p.verdict_title)}</h2>
+          <h2 class="deck-h1 heading-2">${esc(p.verdict_title)}</h2>
           <div class="deck-paper-grid">
             <div class="deck-fig-slot">
               <div class="deck-fig-frame" role="button" tabindex="0" data-lightbox-src="${esc(p.fig_path)}" data-lightbox-cap="${esc(p.verdict_title)}">
                 <img class="deck-fig-img" src="${esc(p.fig_path)}" alt="${esc(p.title)}">
               </div>
-              <p class="deck-fig-guide">${esc(p.fig_guide)}</p>
+              <p class="deck-fig-guide title-1">${esc(p.fig_guide)}</p>
             </div>
             <div class="deck-brief-col">
               <div class="deck-cards-stack">
                 <div class="deck-card">
-                  <div class="deck-card-label">以前卡在哪</div>
-                  <p class="deck-card-text">${esc(p.pain)}</p>
+                  <div class="deck-card-label body-1">以前卡在哪</div>
+                  <p class="deck-card-text title-1">${esc(p.pain)}</p>
                 </div>
                 <div class="deck-card is-bet">
-                  <div class="deck-card-label">作者赌什么</div>
-                  <p class="deck-card-text">${esc(p.bet)}</p>
+                  <div class="deck-card-label body-1">作者赌什么</div>
+                  <p class="deck-card-text title-1">${esc(p.bet)}</p>
                 </div>
                 <div class="deck-card">
-                  <div class="deck-card-label">吃什么吐什么</div>
-                  <p class="deck-card-text">${esc(p.io_spec)}</p>
+                  <div class="deck-card-label body-1">吃什么吐什么</div>
+                  <p class="deck-card-text title-1">${esc(p.io_spec)}</p>
                 </div>
               </div>
               <div class="deck-slide-actions">
-                <button class="deck-action-btn" type="button" data-copy-id="${esc(p.arxiv_id)}">复制精读口令 · /kelip-paper-reading</button>
-                <a class="deck-action-link" href="${esc(p.pdf_url || p.abs_url)}" target="_blank" rel="noopener">原论文 PDF</a>
-                ${p.code_url ? `<a class="deck-action-link" href="${esc(p.code_url)}" target="_blank" rel="noopener">Code</a>` : ""}
+                <button class="deck-action-btn button-lg" type="button" data-copy-id="${esc(p.arxiv_id)}">复制精读口令 · /kelip-paper-reading</button>
+                <a class="deck-action-link button-lg" href="${esc(p.pdf_url || p.abs_url)}" target="_blank" rel="noopener">原论文 PDF</a>
+                ${p.code_url ? `<a class="deck-action-link button-lg" href="${esc(p.code_url)}" target="_blank" rel="noopener">Code</a>` : ""}
               </div>
             </div>
           </div>
@@ -453,23 +576,23 @@
     });
 
     slides.push(`
-      <section class="deck-slide is-dark" data-title="社区风向 vs 内参冷思考">
-        <div class="deck-meta">
-          <span>COMMUNITY RADAR · 社区风向 vs 内参冷思考</span>
+      <section class="deck-slide is-dark" data-title="社区风向与内参冷思考">
+        <div class="deck-meta title-1 mono">
+          <span>COMMUNITY RADAR · 社区风向与内参冷思考</span>
           <span>${esc(issue.issue_no)}</span>
         </div>
-        <h2 class="deck-h1">社区在吵什么，论文真解了什么</h2>
+        <h2 class="deck-h1 heading-2">社区在吵什么，论文真解了什么</h2>
         <div class="deck-pulse-grid">
           ${pulse
             .map(
               (c) => `
               <div class="deck-pulse-card">
                 <div>
-                  <div class="deck-pulse-src">${esc(c.platform_source)} · ${esc(c.heat_label || "")}</div>
-                  <div class="deck-pulse-title">${esc(c.topic_title)}</div>
+                  <div class="deck-pulse-src title-2 mono">${esc(c.platform_source)} · ${esc(c.heat_label || "")}</div>
+                  <div class="deck-pulse-title heading-5">${esc(c.topic_title)}</div>
                 </div>
-                <p class="deck-pulse-body">${esc(c.hot_take)}</p>
-                <p class="deck-pulse-sober">冷思考：${esc(c.sober_note)}</p>
+                <p class="deck-pulse-body title-1">${esc(c.hot_take)}</p>
+                <p class="deck-pulse-sober title-2">冷思考：${esc(c.sober_note)}</p>
               </div>`
             )
             .join("")}
@@ -485,7 +608,7 @@
     });
 
     document.getElementById("deck-toc").innerHTML = DECK_SLIDES.map(
-      (s, i) => `<button class="deck-toc-item" type="button" data-slide-idx="${i}"><span>${i + 1}</span><span>${esc(s.dataset.title || "")}</span></button>`
+      (s, i) => `<button class="deck-toc-item body-4" type="button" data-slide-idx="${i}"><span class="mono">${i + 1}</span><span>${esc(s.dataset.title || "")}</span></button>`
     ).join("");
   }
 
@@ -508,6 +631,7 @@
   }
 
   function openDeck(startIdx) {
+    closeMobileDrawer();
     document.getElementById("deck-overlay").hidden = false;
     document.body.style.overflow = "hidden";
     scaleDeckStage();
@@ -534,43 +658,65 @@
     document.getElementById("lightbox").hidden = true;
   }
 
-  /* 差异化动效：masked-headline + shutter-image + scroll progress bar */
-  function initMotion() {
-    const params = new URLSearchParams(window.location.search);
-    const instant = params.get("instant") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const h1 = document.getElementById("editor-headline");
-    const shutters = Array.from(document.querySelectorAll(".shutter-target"));
+  /* 移动全高抽屉开关 */
+  function openMobileDrawer() {
+    const drawer = document.getElementById("mobile-drawer");
+    const toggle = document.getElementById("menu-toggle");
+    if (!drawer || !toggle) return;
+    drawer.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      drawer.classList.add("is-open");
+    });
+  }
 
+  function closeMobileDrawer() {
+    const drawer = document.getElementById("mobile-drawer");
+    const toggle = document.getElementById("menu-toggle");
+    if (!drawer || !toggle || drawer.hidden) return;
+    drawer.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (!drawer.classList.contains("is-open")) {
+        drawer.hidden = true;
+      }
+    }, 320);
+  }
+
+  /* B11 强制逐词滚动揭晓初始化 */
+  function initTaglineReveal() {
+    const el = document.getElementById("tagline-text");
+    if (!el) return;
+    const tokenLines = [
+      ["每天", "五分钟", "扫清", "真机", "与", "开源"],
+      ["把算力", "留给", "值得", "精读", "的", "那一篇"],
+    ];
+    el.innerHTML = tokenLines
+      .map((line) => line.map((w) => `<span class="reveal-word">${esc(w)}</span>`).join(""))
+      .join("<br>");
+    TAGLINE_WORDS = Array.from(el.querySelectorAll(".reveal-word"));
+  }
+
+  function updateTaglineWords(instant) {
+    if (!TAGLINE_WORDS.length) return;
     if (instant) {
-      document.body.classList.remove("anim-ready");
-      if (h1) h1.classList.add("is-revealed");
-      shutters.forEach((el) => el.classList.add("is-revealed"));
+      TAGLINE_WORDS.forEach((w) => w.classList.add("is-lit"));
       return;
     }
-
-    document.body.classList.add("anim-ready");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (h1) h1.classList.add("is-revealed");
-      });
+    const band = document.getElementById("tagline-reveal");
+    if (!band) return;
+    const rect = band.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    const startY = vh * 0.86;
+    const endY = vh * 0.28;
+    const progress = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
+    const total = TAGLINE_WORDS.length;
+    TAGLINE_WORDS.forEach((word, idx) => {
+      const threshold = (idx + 0.35) / total;
+      word.classList.toggle("is-lit", progress >= threshold);
     });
-
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add("is-revealed");
-              io.unobserve(en.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      shutters.forEach((el) => io.observe(el));
-    } else {
-      shutters.forEach((el) => el.classList.add("is-revealed"));
-    }
   }
 
   function updateReadProgress() {
@@ -579,6 +725,82 @@
     const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.max(0, Math.min(1, window.scrollY / maxY));
     bar.style.transform = `scaleX(${ratio})`;
+  }
+
+  function scheduleScrollFrame() {
+    if (SCROLL_RAF) return;
+    SCROLL_RAF = window.requestAnimationFrame(() => {
+      SCROLL_RAF = 0;
+      updateReadProgress();
+      const instant = document.body.classList.contains("instant-mode");
+      updateTaglineWords(instant);
+    });
+  }
+
+  /* B7: IntersectionObserver 单次揭示 + 导航当前区块高亮 */
+  function initMotion() {
+    const params = new URLSearchParams(window.location.search);
+    const instant = params.get("instant") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const h1 = document.getElementById("editor-headline");
+    const shutters = Array.from(document.querySelectorAll(".shutter-target"));
+    const revealSections = Array.from(document.querySelectorAll(".reveal-section"));
+
+    if (instant) {
+      document.body.classList.remove("anim-ready");
+      document.body.classList.add("instant-mode");
+      if (h1) h1.classList.add("is-revealed");
+      shutters.forEach((el) => el.classList.add("is-revealed"));
+      revealSections.forEach((el) => el.classList.add("is-revealed"));
+      updateTaglineWords(true);
+      return;
+    }
+
+    document.body.classList.remove("instant-mode");
+    document.body.classList.add("anim-ready");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (h1) h1.classList.add("is-revealed");
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-revealed");
+              revealObserver.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      shutters.forEach((el) => revealObserver.observe(el));
+      revealSections.forEach((el) => revealObserver.observe(el));
+
+      const navSections = Array.from(document.querySelectorAll("#leads, #pulse, #radar, #wire"));
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (!visible.length) return;
+          const activeId = visible[0].target.id;
+          document.querySelectorAll("[data-nav-section]").forEach((link) => {
+            const match = link.dataset.navSection === activeId;
+            link.classList.toggle("is-current", match);
+            if (match) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        },
+        { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.2] }
+      );
+      navSections.forEach((sec) => navObserver.observe(sec));
+    } else {
+      shutters.forEach((el) => el.classList.add("is-revealed"));
+      revealSections.forEach((el) => el.classList.add("is-revealed"));
+      updateTaglineWords(true);
+    }
+
+    updateTaglineWords(false);
   }
 
   function handleQueryAndHash() {
@@ -620,9 +842,41 @@
     if (!found) return;
     ACTIVE_RADAR_ID = aid;
     document.querySelectorAll(".index-item").forEach((el) => {
-      el.classList.toggle("is-active", el.dataset.radarId === aid);
+      const match = el.dataset.radarId === aid;
+      el.classList.toggle("is-active", match);
+      const pill = el.querySelector(".index-active-pill");
+      if (pill) pill.setAttribute("aria-hidden", String(!match));
     });
     renderPreviewPane(found);
+  }
+
+  function resetRadarFilters() {
+    ACTIVE_ROUTE = "全部";
+    SEARCH_TERM = "";
+    const input = document.getElementById("radar-search");
+    const clearBtn = document.getElementById("radar-search-clear");
+    if (input) input.value = "";
+    if (clearBtn) clearBtn.hidden = true;
+    if (CURRENT_ISSUE) {
+      renderRadarFilters(CURRENT_ISSUE);
+      renderRadarList(CURRENT_ISSUE);
+    }
+  }
+
+  function syncIssueSelects(value) {
+    const desk = document.getElementById("issue-select");
+    const mob = document.getElementById("mobile-issue-select");
+    if (desk && desk.value !== value) desk.value = value;
+    if (mob && mob.value !== value) mob.value = value;
+  }
+
+  function switchIssue(dateStr) {
+    syncIssueSelects(dateStr);
+    loadIssue(dateStr)
+      .then((issue) => renderIssue(issue))
+      .catch((err) => {
+        showToast(err.message);
+      });
   }
 
   function bindEvents() {
@@ -630,11 +884,19 @@
       const copyBtn = e.target.closest("[data-copy-id]");
       if (copyBtn) {
         e.stopPropagation();
-        copyReadingPrompt(copyBtn.dataset.copyId);
+        copyReadingPrompt(copyBtn.dataset.copyId, copyBtn);
+        return;
+      }
+
+      if (e.target.closest("[data-reset-radar]")) {
+        resetRadarFilters();
         return;
       }
 
       if (e.target.closest("a")) {
+        if (e.target.closest(".drawer-link")) {
+          closeMobileDrawer();
+        }
         return;
       }
 
@@ -672,19 +934,52 @@
       if (row) selectRadarItem(row.dataset.radarId);
     });
 
-    document.getElementById("radar-search").addEventListener("input", (e) => {
+    const searchInput = document.getElementById("radar-search");
+    const searchClear = document.getElementById("radar-search-clear");
+    searchInput.addEventListener("input", (e) => {
       SEARCH_TERM = e.target.value || "";
+      if (searchClear) searchClear.hidden = !SEARCH_TERM;
       if (CURRENT_ISSUE) renderRadarList(CURRENT_ISSUE);
     });
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        SEARCH_TERM = "";
+        searchInput.value = "";
+        searchClear.hidden = true;
+        searchInput.focus();
+        if (CURRENT_ISSUE) renderRadarList(CURRENT_ISSUE);
+      });
+    }
 
     document.getElementById("issue-select").addEventListener("change", (e) => {
-      loadIssue(e.target.value)
-        .then((issue) => renderIssue(issue))
-        .catch((err) => showToast(err.message));
+      switchIssue(e.target.value);
+    });
+
+    const mobSelect = document.getElementById("mobile-issue-select");
+    if (mobSelect) {
+      mobSelect.addEventListener("change", (e) => {
+        switchIssue(e.target.value);
+        closeMobileDrawer();
+      });
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+    const drawerThemeBtn = document.getElementById("drawer-theme-btn");
+    if (drawerThemeBtn) drawerThemeBtn.addEventListener("click", toggleTheme);
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      const drawer = document.getElementById("mobile-drawer");
+      if (drawer && drawer.hidden) openMobileDrawer();
+      else closeMobileDrawer();
     });
 
     document.getElementById("open-deck-btn").addEventListener("click", () => openDeck(0));
+    const heroDeckBtn = document.getElementById("hero-deck-btn");
+    if (heroDeckBtn) heroDeckBtn.addEventListener("click", () => openDeck(0));
+    const drawerDeckBtn = document.getElementById("drawer-deck-btn");
+    if (drawerDeckBtn) drawerDeckBtn.addEventListener("click", () => openDeck(0));
     document.getElementById("footer-deck-btn").addEventListener("click", () => openDeck(0));
+
     document.getElementById("deck-exit-btn").addEventListener("click", closeDeck);
     document.getElementById("deck-prev-btn").addEventListener("click", () => showDeckSlide(DECK_INDEX - 1));
     document.getElementById("deck-next-btn").addEventListener("click", () => showDeckSlide(DECK_INDEX + 1));
@@ -699,13 +994,36 @@
     });
 
     window.addEventListener("resize", scaleDeckStage);
-    window.addEventListener("scroll", updateReadProgress, { passive: true });
+    window.addEventListener("scroll", scheduleScrollFrame, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
         if (e.key === "Escape") e.target.blur();
         return;
+      }
+
+      if (e.key === "Enter" || e.key === " ") {
+        const focusedFig = document.activeElement && document.activeElement.closest("[data-lightbox-src]");
+        if (focusedFig && document.activeElement === focusedFig) {
+          e.preventDefault();
+          openLightbox(focusedFig.dataset.lightboxSrc, focusedFig.dataset.lightboxCap);
+          return;
+        }
+        const focusedRow = document.activeElement && document.activeElement.closest("[data-radar-id]");
+        if (focusedRow && document.activeElement === focusedRow) {
+          e.preventDefault();
+          selectRadarItem(focusedRow.dataset.radarId);
+          return;
+        }
+      }
+
+      const drawer = document.getElementById("mobile-drawer");
+      if (drawer && !drawer.hidden) {
+        if (e.key === "Escape") {
+          closeMobileDrawer();
+          return;
+        }
       }
 
       if (!document.getElementById("lightbox").hidden) {
@@ -742,22 +1060,28 @@
   }
 
   function bootstrap() {
+    initTheme();
+    initTaglineReveal();
     bindEvents();
+
     const manifest = Array.isArray(window.__BRIEF_MANIFEST__) ? window.__BRIEF_MANIFEST__ : [];
     if (!manifest.length) {
       document.getElementById("editor-headline").textContent = "暂未找到已编译期号";
       return;
     }
 
-    const select = document.getElementById("issue-select");
-    select.innerHTML = manifest
+    const optsHtml = manifest
       .map((m) => `<option value="${esc(m.date)}">${esc(m.issue_no)} (${m.lead_count + m.radar_count} 篇)</option>`)
       .join("");
+    const select = document.getElementById("issue-select");
+    const mobSelect = document.getElementById("mobile-issue-select");
+    if (select) select.innerHTML = optsHtml;
+    if (mobSelect) mobSelect.innerHTML = optsHtml;
 
     const params = new URLSearchParams(window.location.search);
     const reqIssue = params.get("issue");
     const chosen = manifest.find((m) => m.date === reqIssue) ? reqIssue : manifest[0].date;
-    select.value = chosen;
+    syncIssueSelects(chosen);
 
     loadIssue(chosen)
       .then((issue) => {
@@ -766,7 +1090,10 @@
         updateReadProgress();
       })
       .catch((err) => {
-        document.getElementById("editor-headline").textContent = err.message;
+        const leads = document.getElementById("lead-container");
+        if (leads) {
+          leads.innerHTML = `<div class="wrap"><div class="error-banner"><strong class="title-3">当期数据加载失败</strong><p class="body-6" style="margin:0">${esc(err.message)}</p></div></div>`;
+        }
       });
   }
 
