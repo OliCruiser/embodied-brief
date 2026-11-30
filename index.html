@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>具身内参 · EMBODIED BRIEF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=20261130-2114">
+</head>
+<body>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+
+  <div id="page-shell">
+    <!-- 顶部色带导航（贴齐 42% 轴线，无分隔细线、无胶囊、无渐变） -->
+    <header class="masthead" id="top">
+      <div class="masthead-bar">
+        <a class="brand-tile" href="#top">具身内参</a>
+        <div class="masthead-rail">
+          <div class="select-wrap">
+            <label class="sr-only" for="issue-select">选择期号</label>
+            <select id="issue-select" class="issue-select" aria-label="选择期号"></select>
+            <svg class="select-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+              <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <nav class="nav-links" aria-label="栏目跳转">
+            <a href="#leads">头版精要</a>
+            <a href="#pulse">社区风向</a>
+            <a href="#radar">路线图谱</a>
+            <a href="#wire">快讯底表</a>
+          </nav>
+        </div>
+        <button id="open-deck-btn" class="btn-signal" type="button">晨读幻灯<span class="hide-sm"> · Space</span></button>
+      </div>
+    </header>
+
+    <main id="broadsheet">
+      <!-- 首屏：6x2 无缝马赛克画带 + 42% 中轴巨幅判断标题 -->
+      <section class="hero-band" aria-label="今日封面">
+        <div id="hero-mosaic" class="hero-mosaic"></div>
+        <div class="wrap hero-statement axis-grid">
+          <div class="axis-left">
+            <p id="editor-deck" class="standfirst"></p>
+            <p id="issue-meta" class="meta-line"></p>
+          </div>
+          <div class="axis-right">
+            <h1 id="editor-headline" class="display-h1"></h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- 头版重磅（42% 中轴对页，第一篇白底、第二篇浅灰整段切换） -->
+      <section class="leads-band" id="leads" aria-label="头版重磅">
+        <div id="lead-container"></div>
+      </section>
+
+      <!-- 深黑反转篇章：左侧固定大标，右侧流式社区对比 -->
+      <section class="section-dark" id="pulse">
+        <div class="wrap axis-grid">
+          <div class="axis-left dark-sticky">
+            <h2 class="section-h2 on-dark">社区在吵什么，论文真解了什么</h2>
+            <p id="pulse-status-note" class="body-muted on-dark-muted"></p>
+            <p class="small-note on-dark-surface">信源透明口径：内置浏览器已登录小红书时直接巡检热门与最新笔记；未登录时交叉公开检索与 Hugging Face Daily Papers 社区投票。</p>
+          </div>
+          <div id="pulse-container" class="axis-right pulse-stack"></div>
+        </div>
+      </section>
+
+      <!-- 路线精选图谱（桌面端：左侧 42% 固定放大画框，右侧 58% 交互索引列表） -->
+      <section class="section-light" id="radar">
+        <div class="wrap">
+          <div class="axis-grid radar-header">
+            <div class="axis-left">
+              <h2 class="section-h2">路线精选图谱</h2>
+              <p id="radar-count-note" class="small-note muted-text"></p>
+            </div>
+            <div class="axis-right radar-controls">
+              <div id="route-filters" class="route-filters" role="group" aria-label="按技术路线筛选"></div>
+              <label class="sr-only" for="radar-search">关键词过滤</label>
+              <input id="radar-search" class="search-input" type="search" placeholder="筛选模型、机构或关键词">
+            </div>
+          </div>
+
+          <div class="axis-grid specimen-stage">
+            <aside id="specimen-preview" class="axis-left preview-sticky" aria-live="polite"></aside>
+            <div id="radar-container" class="axis-right index-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 当日全量快讯底表（浅灰全宽底色 + 真实语义数据表） -->
+      <section class="section-tint" id="wire">
+        <div class="wrap axis-grid">
+          <div class="axis-left">
+            <h2 class="section-h2">当日全量快讯</h2>
+            <p class="small-note muted-text">未入大图精选的同批次 arXiv 具身相关新文，一表扫清不漏线。</p>
+          </div>
+          <div class="axis-right wire-table-wrap">
+            <table class="wire-table">
+              <thead>
+                <tr>
+                  <th scope="col">路线</th>
+                  <th scope="col">论文与机构</th>
+                  <th scope="col">一句话实质</th>
+                  <th scope="col" class="num-col">入口</th>
+                </tr>
+              </thead>
+              <tbody id="wire-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 巨幅刊名全黑收尾（footer-wordmark-first-places-below） -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-wordmark">EMBODIED BRIEF</div>
+        <div class="axis-grid footer-meta-grid">
+          <div class="axis-left">
+            <p id="footer-window" class="small-note on-dark-muted"></p>
+          </div>
+          <div class="axis-right footer-right">
+            <p class="small-note on-dark-muted">看中哪篇，点击任意条目的「复制精读口令」即可交由 /kelip-paper-reading 六站精读。</p>
+            <div class="footer-actions">
+              <button id="footer-deck-btn" class="btn-signal" type="button">打开晨读幻灯</button>
+              <a class="btn-dark-ghost" href="#top">回到封面</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 原图放大灯箱 -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="论文原图放大预览">
+    <button id="lightbox-close" class="lightbox-close" type="button">关闭 · Esc</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-mat">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- 晨读幻灯模式 (1920x1080 kelip-slide 缩放舞台，同步 white-signal-red 色票) -->
+  <div id="deck-overlay" class="deck-overlay" hidden aria-modal="true" role="dialog" aria-label="晨读幻灯模式">
+    <div id="deck-stage"></div>
+    <div class="deck-controls">
+      <button id="deck-nav-btn" class="deck-ctrl-btn" type="button">目录 · G</button>
+      <button id="deck-prev-btn" class="deck-ctrl-btn" type="button" aria-label="上一页">←</button>
+      <span id="deck-counter" class="deck-counter">1 / 1</span>
+      <button id="deck-next-btn" class="deck-ctrl-btn" type="button" aria-label="下一页">→</button>
+      <button id="deck-exit-btn" class="deck-ctrl-btn deck-exit" type="button">退出 · Esc</button>
+    </div>
+    <div id="deck-toc" class="deck-toc" hidden></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="issues/manifest.js?v=20261130-2114"></script>
+  <script src="assets/app.js?v=20261130-2114"></script>
+</body>
+</html>
