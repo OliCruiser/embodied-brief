@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-01",
+    "issue_no": "NO.03 · 2026.12.01",
+    "editor_headline": "先练运动再学看图：小模型凭几何反超，单帧拆穿 WAM",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：ALV 逆序训人形全身、2.4B CogACT2 打穿 9B 视频 WAM、控变实测 WAM 反亏 4mm。",
+    "route_focus": "人形全身 VLA / 几何监督 / WAM 控变实测 / 视触觉",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-01.js",
+    "json": "issues/2026-12-01.json"
+  },
+  {
     "date": "2026-11-30",
     "issue_no": "NO.02 · 2026.11.30",
     "editor_headline": "权重卷不动了：外壳编排与长程记忆决定真机上限",
