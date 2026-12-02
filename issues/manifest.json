@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-02",
+    "issue_no": "NO.04 · 2026.12.02",
+    "editor_headline": "外壳接管炼丹炉，单条人视频与黑盒蒸馏逼近 90%",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：Harness² 自主训技能超百条示教，ATLAS、RAPID 与 WB-RSI 三路突破人形。",
+    "route_focus": "Agentic · Harness / 人形全身 / 触觉闭环 / RL 后训练",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-02.js",
+    "json": "issues/2026-12-02.json"
+  },
+  {
     "date": "2026-12-01",
     "issue_no": "NO.03 · 2026.12.01",
     "editor_headline": "先练运动再学看图：小模型凭几何反超，单帧拆穿 WAM",
