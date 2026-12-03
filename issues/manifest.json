@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-03",
+    "issue_no": "NO.05 · 2026.12.03",
+    "editor_headline": "百种本体大考压顶，人视频重演与触觉世界模型齐发",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：EmbodiVerse 143 本体基准登顶 HF，ReEnact 与 Contact-WAM 齐破物理瓶颈。",
+    "route_focus": "开放本体基准 / 人视频编译 / 触觉与记忆 WAM / 自进化控制",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-03.js",
+    "json": "issues/2026-12-03.json"
+  },
+  {
     "date": "2026-12-02",
     "issue_no": "NO.04 · 2026.12.02",
     "editor_headline": "外壳接管炼丹炉，单条人视频与黑盒蒸馏逼近 90%",
