@@ -92,10 +92,9 @@ window.__registerBriefIssue && window.__registerBriefIssue("2026-12-03", {
       "fig_path": "issues/media/2026-12-03/2612.02290.png",
       "fig_guide": "看图：上排 Cobot Magic/RoboChemist/SO-101 三真机实测，下排失败反馈沉淀技能与规划器。",
       "grounding": "真机+仿真 (MIKASA 98.36% · RoboMME 99.63% · Cobot Magic 90%)",
-      "code_status": "项目页已开",
+      "code_status": "项目页待公开",
       "abs_url": "https://arxiv.org/abs/2612.02290",
-      "pdf_url": "https://arxiv.org/pdf/2612.02290",
-      "project_url": "https://gigaevo-robotics.github.io/"
+      "pdf_url": "https://arxiv.org/pdf/2612.02290"
     },
     {
       "arxiv_id": "2612.03019",

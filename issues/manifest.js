@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-04",
+    "issue_no": "NO.06 · 2026.12.04",
+    "editor_headline": "英伟达三弹齐发破仿真记忆墙，湿实验撕开 WAM 落差",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：USDCraft v2、CodecMem 与 DexScale 齐发，SAGE-LabBench 实测 VLA 大胜 WAM。",
+    "route_focus": "自进化仿真 Harness / 湿实验真机大考 / 穿戴手与在线 RL / 126fps 世界记忆",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-04.js",
+    "json": "issues/2026-12-04.json"
+  },
+  {
     "date": "2026-12-03",
     "issue_no": "NO.05 · 2026.12.03",
     "editor_headline": "百种本体大考压顶，人视频重演与触觉世界模型齐发",
