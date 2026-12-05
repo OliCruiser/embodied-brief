@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-05",
+    "issue_no": "NO.07 · 2026.12.05",
+    "editor_headline": "1.8万小时零样本VLA开源，WAM解码提速23.7倍",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：SageVLA-A2 与 EviPilot 领衔，SpecWAM、ABot-World-0.5 与跨本体人形齐发。",
+    "route_focus": "零样本长记忆 VLA / 无仿真 VQA 外壳 / WAM 23.7× 加速 / 33 款跨本体与力控人形",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-05.js",
+    "json": "issues/2026-12-05.json"
+  },
+  {
     "date": "2026-12-04",
     "issue_no": "NO.06 · 2026.12.04",
     "editor_headline": "英伟达三弹齐发破仿真记忆墙，湿实验撕开 WAM 落差",
