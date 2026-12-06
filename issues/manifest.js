@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-06",
+    "issue_no": "NO.08 · 2026.12.06",
+    "editor_headline": "本地秒级RUA开源，夹爪贴LED让视觉直接“看见”触觉",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：Fast-RUA 与 SeeingTouch 领衔，Next-WAM、TACMI、ADLIB 与 Toccata 齐发。",
+    "route_focus": "秒级开源 RUA / 触觉转像素与验证器 / Any-to-any WAM / 按需思考人形与物理梯度灵巧手",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-06.js",
+    "json": "issues/2026-12-06.json"
+  },
+  {
     "date": "2026-12-05",
     "issue_no": "NO.07 · 2026.12.05",
     "editor_headline": "1.8万小时零样本VLA开源，WAM解码提速23.7倍",

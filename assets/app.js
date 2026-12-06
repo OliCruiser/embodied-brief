@@ -179,7 +179,7 @@
     }
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `issues/${encodeURIComponent(dateStr)}.js?v=20261205-0938`;
+      s.src = `issues/${encodeURIComponent(dateStr)}.js?v=20261206-0940`;
       s.onload = () => {
         if (ISSUE_CACHE[dateStr]) resolve(ISSUE_CACHE[dateStr]);
         else reject(new Error(`期号 ${dateStr} 数据注册缺失`));
