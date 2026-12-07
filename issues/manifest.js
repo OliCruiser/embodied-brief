@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-07",
+    "issue_no": "NO.09 · 2026.12.07",
+    "editor_headline": "零演示视觉迁移VLA，8B代理真机验证式纠错快8倍",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：RCVA 与 ActiveMoMa 领衔，UA-WAM、DC-HIL+VRA、R²RL 与 ToolCraft 齐发。",
+    "route_focus": "零演示视觉增广 VLA / 验证式主动恢复与步级记忆 / 跨灵巧手统一 WAM / 真机残差与在线 RL",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-07.js",
+    "json": "issues/2026-12-07.json"
+  },
+  {
     "date": "2026-12-06",
     "issue_no": "NO.08 · 2026.12.06",
     "editor_headline": "本地秒级RUA开源，夹爪贴LED让视觉直接“看见”触觉",
