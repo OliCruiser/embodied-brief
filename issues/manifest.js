@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-08",
+    "issue_no": "NO.10 · 2026.12.08",
+    "editor_headline": "视频去噪变JEPA世界模型，Ψ0.1让人形自主连干5分钟",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：DPC-WAM 与 Ψ0.1 领衔，CDS、小米U1、SnowBall、AFP 与 TouchHub 齐发。",
+    "route_focus": "端到端潜态 WAM / 可控人形全身 VLA / 免微调流空间引导 / 代码代理数据治理与跨手触觉",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-08.js",
+    "json": "issues/2026-12-08.json"
+  },
+  {
     "date": "2026-12-07",
     "issue_no": "NO.09 · 2026.12.07",
     "editor_headline": "零演示视觉迁移VLA，8B代理真机验证式纠错快8倍",
