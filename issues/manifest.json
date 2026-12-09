@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-09",
+    "issue_no": "NO.11 · 2026.12.09",
+    "editor_headline": "触觉WAM统一8048小时，G1热力约束举起20.4kg杠铃",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：TouchWAM、MuscleMan 领衔，ReEmbody、LinearEWM、JAM、R²SI 与盲滑板齐发。",
+    "route_focus": "统一触觉灵巧 WAM / 热力约束人形重载 / 跨本体零样本迁移 / 线性世界模拟器与递归自改进",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-09.js",
+    "json": "issues/2026-12-09.json"
+  },
+  {
     "date": "2026-12-08",
     "issue_no": "NO.10 · 2026.12.08",
     "editor_headline": "视频去噪变JEPA世界模型，Ψ0.1让人形自主连干5分钟",
