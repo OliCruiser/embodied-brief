@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-10",
+    "issue_no": "NO.12 · 2026.12.10",
+    "editor_headline": "5万小时人手训出DexWAM，英伟达统一Harness自进化",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：DexWAM、Robota-RSI 领衔，FAR、LiteVA、AgentMimic、触觉WAM与长记忆齐发。",
+    "route_focus": "5万小时人手灵巧 WAM / 统一 Harness 递归自改进 / 极简高速策略与零梯度改权重 / 三尺度触觉闭环",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-10.js",
+    "json": "issues/2026-12-10.json"
+  },
+  {
     "date": "2026-12-09",
     "issue_no": "NO.11 · 2026.12.09",
     "editor_headline": "触觉WAM统一8048小时，G1热力约束举起20.4kg杠铃",
