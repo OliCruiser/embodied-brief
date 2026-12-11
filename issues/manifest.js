@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-11",
+    "issue_no": "NO.13 · 2026.12.11",
+    "editor_headline": "纯CUDA仿真破百万FPS，腾讯分层常驻X-agent落地",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：SpatialRT、Apexio-1.0 领衔，ETH LoNG、触觉控噪、RDE十日考与按需WAM齐发。",
+    "route_focus": "纯CUDA百万FPS仿真 / 常驻PerAction按需唤醒 / 人形运动导航凝视一体 / 触觉调噪与按需WAM",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-11.js",
+    "json": "issues/2026-12-11.json"
+  },
+  {
     "date": "2026-12-10",
     "issue_no": "NO.12 · 2026.12.10",
     "editor_headline": "5万小时人手训出DexWAM，英伟达统一Harness自进化",
