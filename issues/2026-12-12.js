@@ -1,0 +1,261 @@
+window.__registerBriefIssue && window.__registerBriefIssue("2026-12-12", {
+  "date": "2026-12-12",
+  "issue_no": "NO.14 · 2026.12.12",
+  "editor_headline": "代码即动作0.9秒实时控机，互联网视频解耦隐动作暴涨23点",
+  "editor_deck": "今日 8 篇精选与 8 条快讯：PyRUA-Coder 1.0、MiDiVLA 领衔，31ms预演VLA、Emelia与CanonMimic齐发。",
+  "route_focus": "代码残差推理实时控机 / 多尺度解耦隐动作 / 31ms世界模型预演VLA / 跨本体规范接口与自进化库",
+  "source_window": "arXiv 周五上新批次 (12/08–12/10) · Hugging Face Daily Papers · 社区公开检索",
+  "lead_papers": [
+    {
+      "arxiv_id": "2612.17172",
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "authors_short": "Ruiyang Si, Guodong Lv, Jiayu Huang, Haoqing Wang, Duomin Wang, Zhen Dong, Daquan Zhou 等",
+      "affiliation": "北京大学 (DAGroup-PKU) · NVIDIA · Magenta Labs",
+      "route": "Agentic · Harness",
+      "verdict_title": "代码注释代长CoT：27B开源RUA 0.9秒实时零样本控双臂",
+      "pain": "末端坐标型Robot-Use Agent每步都要写数千Token长推理，单轮慢达十余秒，换新机械臂或物理引擎还易陷复读死循环。",
+      "bet": "用12函数统一Python API+可换本体卡替代孤立EEF动作，以行级残差语义注释(RCR)取代独立CoT，仅在两仿真器做蒸馏+GRPO。",
+      "io_spec": "相机图+任务+可换本体卡 → 冻结视觉的27B Qwen3.8+MTP投机解码 → 带RCR注释的Python控制段(~0.9s/轮)",
+      "fig_path": "issues/media/2026-12-12/2612.17172.png",
+      "fig_guide": "看图：左示省Token 18–45×与单4090达0.9s，右示五基准胜GPT-6 Astra，下示双臂Franka七真机任务。",
+      "grounding": "单48GB RTX 4090 ~0.9s/轮(14×快于PEAR) · 省18–45× Token · RoboTwin 2.0零样本57.1%(3.8×最强VLA/WAM) · 真机未见双臂Franka FR3七类任务 · HF +49",
+      "code_status": "项目页与代码已开",
+      "abs_url": "https://arxiv.org/abs/2612.17172",
+      "pdf_url": "https://arxiv.org/pdf/2612.17172",
+      "code_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder",
+      "project_url": "https://dagroup-pku.github.io/PyRUA-Lean/coder/"
+    },
+    {
+      "arxiv_id": "2612.16918",
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "authors_short": "Weiyu Zhao, Haozhe Xie, Shuo Yang, Sizhe Zhao, Huan Wang, Shengping Zhang, Xiangyang Ji 等",
+      "affiliation": "哈工大 (威海/深圳) · 南洋理工 (NTU) · 山东大学 · 清华大学",
+      "route": "端到端 VLA",
+      "verdict_title": "动作锁进最粗量化瓶颈：无标注视频预训让Franka涨23点",
+      "pain": "像素重建学隐动作极易把背景纹理、光照和人手外观当捷径泄露进动作Token，依赖外部光流或关键点又怕遮挡失真。",
+      "bet": "在多尺度残差VQ最粗层施加退化约束，因无上游旁路可漏动作，强迫纯转移集中于最粗瓶颈、外观留细层，再加时序组合分支防帧伪影。",
+      "io_spec": "无标注互联网/人类视频帧对 → 多尺度残差VQ最粗瓶颈出隐动作伪标签 → VLA预训后少量真机微调输出连续动作",
+      "fig_path": "issues/media/2026-12-12/2612.16918.png",
+      "fig_guide": "看图：左对比单尺度外观泄露与多尺度最粗动作瓶颈解耦，右示LARY、SimplerEnv及真机全面领先。",
+      "grounding": "EgoDex预训后Franka四项真机任务38.7%→61.7%(+23.0点) · SimplerEnv 52.1%→64.6% · LARY分类0.51 vs LAPA/UniVLA 0.19 · HF +35",
+      "code_status": "项目页与代码已开",
+      "abs_url": "https://arxiv.org/abs/2612.16918",
+      "pdf_url": "https://arxiv.org/pdf/2612.16918",
+      "code_url": "https://github.com/Weiyu0726/MiDiVLA",
+      "project_url": "https://weiyu0726.github.io/midivla/"
+    }
+  ],
+  "radar_papers": [
+    {
+      "arxiv_id": "2612.17132",
+      "title": "Real-Time VLAs with World Model Foresight",
+      "authors_short": "Kangye Ji, Lei Bai, Huanan Liu, Ye Li, Hanyun Cui, Yuan Meng, Zhi Wang 等",
+      "affiliation": "清华大学深圳国际研究生院 · 北京大学 · Velabot AI",
+      "route": "World Model · WAM",
+      "verdict_title": "31ms跳帧预演执行时刻画面：异步VLA动态抓取不再抓空气",
+      "pain": "异步VLA虽消除停顿，但新动作块仍基于推理前的旧画面规划；传送带等动态场景里机械臂伸手时目标早已移走。",
+      "bet": "做视野条件化跳帧世界模型，按已提交动作前缀直出目标执行帧跳过中间帧；靠免CFG+DMD2单步+LightVAE+整图编译压到31.3ms。",
+      "io_spec": "历史帧+已提交动作前缀+目标步长 → 31.3ms跳帧DiT世界模型预演执行帧 → 冻结或适配π0.5规划下一动作块",
+      "fig_path": "issues/media/2026-12-12/2612.17132.png",
+      "fig_guide": "看图：上对比同步推理卡顿与异步推理视觉错位，下示WM4VLA在执行已提交动作期间先预演未来帧再供VLA规划。",
+      "grounding": "单RTX 4090图到图4.18s→31.3ms(133.5×提速) · Franka FR3动态传送带抓取62% vs RTC 52%/Naive Async 40% · MT50 63.17% · HF +19",
+      "code_status": "项目页与代码已开",
+      "abs_url": "https://arxiv.org/abs/2612.17132",
+      "pdf_url": "https://arxiv.org/pdf/2612.17132",
+      "code_url": "https://github.com/ky-ji/WM4VLA",
+      "project_url": "https://wm4vla.github.io/"
+    },
+    {
+      "arxiv_id": "2612.16207",
+      "title": "Emelia: An Exploration–Mastery–Distillation Loop for Generalizable Humanoid Locomanipulation",
+      "authors_short": "Tongye Xu, Yumeng Liu, Yijun Fan, Jian Deng, Haojian Lu, Yiyi Liao, Rong Xiong, Yue Wang",
+      "affiliation": "浙江大学 (ZJU)",
+      "route": "自改进 · RSI",
+      "verdict_title": "探索-精通-蒸馏自扩参考库：G1真机122/128零摔倒搬推",
+      "pain": "人形移操依赖遥操作或动捕参考库，覆盖稀疏且重定向易失效；直接模仿稀疏成功轨迹既无纠偏能力又会退化成拖步。",
+      "bet": "将探索器偶然达标的轨迹经逐轮收紧的步态/交互过程质检纳入参考库，先用闭环PPO精通纠偏再DAgger蒸馏回WAM探索器循环滚雪球。",
+      "io_spec": "本体历史+物体位姿+3D终点目标 → 扩散WAM探索+过程质检入库+PPO精通+DAgger回灌 → 50Hz纯目标29关节指令",
+      "fig_path": "issues/media/2026-12-12/2612.16207.png",
+      "fig_guide": "看图：中为探索-精通-蒸馏自进化闭环，左示G1六任务122/128零摔倒真机，右示仿真全向覆盖扩至100%。",
+      "grounding": "651条种子3轮扩至8,211条(覆盖32%→100%·OOD 52.9%→77.9%) · MuJoCo Sim2Sim +33pp · Unitree G1真机六任务122/128零摔倒",
+      "code_status": "项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.16207",
+      "pdf_url": "https://arxiv.org/pdf/2612.16207",
+      "project_url": "https://nangongyeee.github.io/Emelia/"
+    },
+    {
+      "arxiv_id": "2612.17317",
+      "title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+      "authors_short": "Gaoxiang Zhao, Geng Chen, Lingjie Liu",
+      "affiliation": "宾夕法尼亚大学 (UPenn)",
+      "route": "灵巧与跨本体",
+      "verdict_title": "先统一接口约定再学物理差异：16台未见人形零样本94.4%",
+      "pain": "现有跨本体全身跟踪把关节缩放、默认零位、IMU坐标系等人为约定与真实物理动力学混在一起学，换一台未见人形就频繁跌倒。",
+      "bet": "定四条规范接口规则统一动作缩放、骨盆IMU/规范零位、髋中点基座与无量纲描述，再程序生成300种体型用可微世界模型共训单策略。",
+      "io_spec": "规范化关节/参考历史+无量纲27维单关节物理描述 → 运动学树偏置Transformer+可微世界模型 → 29槽通用关节目标",
+      "fig_path": "issues/media/2026-12-12/2612.17317.png",
+      "fig_guide": "看图：(a)分离物理属性与接口约定，(b)15模板扩出300体型，(c)形态条件化单策略与可微世界模型联训。",
+      "grounding": "16台未见人形零样本跟踪9,049条测试动作达94.4% vs 同体型基线69.9%(仅加规范接口即飙至90.2%) · 覆盖51种关节布局",
+      "code_status": "项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.17317",
+      "pdf_url": "https://arxiv.org/pdf/2612.17317",
+      "project_url": "https://canonmimic.github.io"
+    },
+    {
+      "arxiv_id": "2612.15683",
+      "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+      "authors_short": "Daniel Zou, Shalin Jain, Xianghui Xie, Ziqiang Huang, Jan Kautz, Stan Birchfield, Bowen Wen 等",
+      "affiliation": "NVIDIA Research",
+      "route": "灵巧与跨本体",
+      "verdict_title": "43.6小时无标记4D交互库：厘米级自动标注直通G1移操",
+      "pain": "4D人-物交互数据长期受限于贴点动捕与人工精修，规模停留在数小时级且缺乏物理可行校验，喂给人形成不了可靠移操策略。",
+      "bet": "用四目同步双目相机采集，融合FoundationStereo+SAM3D-Body+FoundationPose全自动厘米级标注，再重定向到Unitree G1做物理落地。",
+      "io_spec": "四目同步双目视频+物体网格+文本提示 → 视觉基模多视角融合+自动质检 → 4D人体/6-DoF物体轨迹与G1物理策略",
+      "fig_path": "issues/media/2026-12-12/2612.15683.png",
+      "fig_guide": "看图：上为无标记4D人-物重建，中为人体(蓝)与物体(橙)网格叠加实拍，下为重定向并物理落地到G1。",
+      "grounding": "50人×96日常物体×77类×43.6小时最大双目4D HOI库 · 对齐Vicon误差<1cm(物体0.25cm) · InterDiff穿透率2.91%→1.04% · HF +13",
+      "code_status": "项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.15683",
+      "pdf_url": "https://arxiv.org/pdf/2612.15683",
+      "project_url": "https://nvidia-isaac.github.io/FORM-HOI/"
+    },
+    {
+      "arxiv_id": "2612.16675",
+      "title": "SHEAR: Shaping Contact-Rich Assembly Policies with 1-DOF Compressive Force Feedback at Demonstration Time",
+      "authors_short": "Junsheng Ding, Yaoshi Luo, Yanbing Liu, Weihang Li, Benjamin Busam, Michael Beetz",
+      "affiliation": "不来梅大学 · 慕尼黑工业大学 (TUM)",
+      "route": "力控与触觉",
+      "verdict_title": "$50力反馈旋钮搭SpaceMouse：10分钟微调插孔涨25%",
+      "pain": "SpaceMouse便宜好带却没力反馈，人遥操紧配合插孔感不到卡阻就乱捅，示范里缺柔顺调力，训出的策略继承卡死毛病。",
+      "bet": "左手SpaceMouse定6-DoF方向，右手配开源$50无刷直驱FOC旋钮控推进并把沿方向投影的接触力反推指尖切向力，30条示范微调仿真RL。",
+      "io_spec": "SpaceMouse方向+FOC旋钮推进步长 ↔ 沿运动方向投影接触力矩反馈 → 30条真机示范BC微调Sim-RL策略(15Hz)",
+      "fig_path": "issues/media/2026-12-12/2612.16675.png",
+      "fig_guide": "看图：右下Stage 1仿真RL获位姿泛化，右上Stage 2用SHEAR力反馈旋钮采示范微调，左示策略迈向接触柔顺区。",
+      "grounding": "KUKA iiwa跨9种未见尺寸/高摩擦截面实测成功率+25%且接触力更低 · 示范卡阻率降89%/策略降40% · 10分钟30条示范<30s微调 · RA-L录用",
+      "code_status": "项目页与开源软硬件已开",
+      "abs_url": "https://arxiv.org/abs/2612.16675",
+      "pdf_url": "https://arxiv.org/pdf/2612.16675",
+      "code_url": "https://github.com/JDi-5701/SHEAR",
+      "project_url": "https://jdi-5701.github.io/SHEAR"
+    },
+    {
+      "arxiv_id": "2612.16508",
+      "title": "Flow Model Post-Training as Representation Distribution Matching",
+      "authors_short": "Lan Feng, Peter Karkus, Maximilian Igl, Yuxiao Chen, Alexandre Alahi, Boris Ivanovic, Marco Pavone 等",
+      "affiliation": "瑞士洛桑联邦理工 (EPFL) · NVIDIA · 斯坦福大学",
+      "route": "RL 后训练",
+      "verdict_title": "流模型RL后训练改特征分布匹配：人形跟踪省33%步数全胜",
+      "pain": "流模型在不可微黑盒奖励下做RL后训练时，逐样本加权或拉向均值都忽略组内样本关系，闭环控制里更是拿不到动作似然。",
+      "bet": "将后训练统一为表征空间分布匹配(RDM)：闭环控制按访问状态采动作组，靠固定特征核函数指向高回报近邻、远离低回报，免奖励梯度与似然。",
+      "io_spec": "同提示/同状态采样组+黑盒奖励或GAE优势 → 固定特征空间MMD核求移位方向 → 回归微调流模型速度场",
+      "fig_path": "issues/media/2026-12-12/2612.16508.png",
+      "fig_guide": "看图：横跨SD3.5M生图、Panda操作与G1跟踪(省步1.9–2.5×)、闭环驾控(+45.5%)及Cosmos3世界模型。",
+      "grounding": "Unitree G1七项全身跟踪从零训省33%步数全胜FPO++/PPO · Panda操作Square 0.64 vs 0.54 · Cosmos3-Super Physics-IQ 67.8 · HF +1",
+      "code_status": "项目页与代码已开",
+      "abs_url": "https://arxiv.org/abs/2612.16508",
+      "pdf_url": "https://arxiv.org/pdf/2612.16508",
+      "code_url": "https://github.com/vita-epfl/FlowRDM",
+      "project_url": "https://alan-lanfeng.github.io/FlowRDM-website/"
+    }
+  ],
+  "community_pulse": [
+    {
+      "topic_title": "VLA“高级条件反射”还是通才基座？代码控制与世界模型双路围剿",
+      "platform_source": "公开检索聚合（小红书 / 36kr / 第一财经）",
+      "heat_label": "VLA 范式激辩",
+      "hot_take": "中文社区与本体厂商热议纯端到端VLA长程易崩、推理偏慢，有人吐槽其为“相对傻瓜架构”，呼吁转向高层代码Agent+底层实时控制或引入世界模型预判。",
+      "sober_note": "内参冷思考：今日 PyRUA-Coder 1.0 用代码+行级残差注释跑出0.9s零样本双臂真机，WM4VLA 靠31ms跳帧预演修补异步VLA错位，两条路线正互补而非你死我活。",
+      "source_url": "https://arxiv.org/abs/2612.17172"
+    },
+    {
+      "topic_title": "互联网视频+隐动作能破真机数据荒吗？外观泄露与力控盲区成焦灼点",
+      "platform_source": "公开检索聚合（小红书 / 机器之心 / 智源社区）",
+      "heat_label": "视频隐动作",
+      "hot_take": "极客圈追捧“看互联网视频学做事”，但一线算法工程师直指单尺度VQ隐动作常偷学背景纹理，且纯视频里根本看不见插孔装配所需的接触阻力。",
+      "sober_note": "内参冷思考：今日 MiDiVLA 把动作锁进最粗量化层堵死外观泄露让Franka大涨23点，而接触密集环节仍需像 SHEAR 这类低成本力反馈采集补齐物理信号。",
+      "source_url": "https://arxiv.org/abs/2612.16918"
+    },
+    {
+      "topic_title": "人形从“炫技后空翻”转入“算账考稳定性”：跨本体与自进化成刚需",
+      "platform_source": "公开检索聚合（小红书 / 虎嗅 / 财联社）",
+      "heat_label": "人形务实出清",
+      "hot_take": "小红书与产业界高频吐槽“演示很炫酷，产线算账难”，换一台硬件就要重训全身控制器、靠人堆遥操参考库根本撑不起商业化开机率。",
+      "sober_note": "内参冷思考：今日 CanonMimic 证明先拆掉人为接口约定就能在16台未见人形零样本94.4%，Emelia 用过程质检自进化把G1搬推做到122/128零摔倒，直指降本核心。",
+      "source_url": "https://arxiv.org/abs/2612.17317"
+    },
+    {
+      "topic_title": "HF 榜单风向：3D Coding(+121) 登顶，RUA与互联网视频VLA霸榜具身",
+      "platform_source": "HF 社区高票",
+      "heat_label": "HF +121 / +49 / +35 / +29",
+      "hot_take": "今日 HF Daily Papers 中 3D Coding(+121) 与基础模型隐知识(+85) 领跑全榜；具身赛道由 PyRUA-Coder 1.0(+49)、MiDiVLA(+35)、MobileRUA(+29)、WM4VLA(+19) 联手刷屏。",
+      "sober_note": "内参冷思考：“代码化表征”正从3D资产生成一路烧进机器人控制(PyRUA/MobileRUA/CodeScaff)，同时数据引擎(FORM-HOI +13)与流模型RL后训练(FlowRDM)持续夯实底座。",
+      "source_url": "https://huggingface.co/papers/2612.17172"
+    }
+  ],
+  "wire_papers": [
+    {
+      "arxiv_id": "2612.14377",
+      "route": "Agentic · Harness",
+      "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+      "affiliation_or_authors": "Zetian Song · Yijin Wang · Qize Yu · Ping Luo · Wen Gao 等",
+      "one_liner": "可达掩码投影+在线TSDF+双层原语，BEHAVIOR-1K 42%超RoboHarness V2(26%)，HF +29",
+      "abs_url": "https://arxiv.org/abs/2612.14377"
+    },
+    {
+      "arxiv_id": "2612.15277",
+      "route": "World Model · WAM",
+      "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+      "affiliation_or_authors": "Tencent (Hanyang Yu · Haitao Lin · Ping Tan 等)",
+      "one_liner": "6500h SteerData可控预训+进度建模，RoboTwin 2.0 80.1%、真机>85%、省96% Token",
+      "abs_url": "https://arxiv.org/abs/2612.15277"
+    },
+    {
+      "arxiv_id": "2612.16256",
+      "route": "World Model · WAM",
+      "title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+      "affiliation_or_authors": "Zirui Li · Yujie Yan · Ziwei Liu · Chen Lv 等",
+      "one_liner": "视频先验拼基座点云+几何动作对齐，部署免预测分支，真机84%超Fast-WAM 13.3点",
+      "abs_url": "https://arxiv.org/abs/2612.16256"
+    },
+    {
+      "arxiv_id": "2612.16706",
+      "route": "自改进 · RSI",
+      "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+      "affiliation_or_authors": "Zirui Li · Zhiqi Mao · Ziwei Liu · Chen Lv 等",
+      "one_liner": "先LoRA学新任务再让LLM Agent写免梯度权重编辑程序，π0.5持续学习遗忘直降88–94%",
+      "abs_url": "https://arxiv.org/abs/2612.16706"
+    },
+    {
+      "arxiv_id": "2612.16642",
+      "route": "自改进 · RSI",
+      "title": "LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints",
+      "affiliation_or_authors": "Meilin Suo · Jun Xie · XiaoGuang Ma 等",
+      "one_liner": "上下文逻辑约束+分段轨迹调优物理约束，RoboDojo 80.33%登顶并跑通未标定真机闭环RSI",
+      "abs_url": "https://arxiv.org/abs/2612.16642"
+    },
+    {
+      "arxiv_id": "2612.16912",
+      "route": "RL 后训练",
+      "title": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+      "affiliation_or_authors": "Jinhe Tang · Yuhao Wei · Weiming Zhi 等",
+      "one_liner": "Agent代码作RL脚手架按Critic择优模仿再蒸馏视觉策略，移动双臂六真机零样本落地",
+      "abs_url": "https://arxiv.org/abs/2612.16912"
+    },
+    {
+      "arxiv_id": "2612.16075",
+      "route": "灵巧与跨本体",
+      "title": "OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation",
+      "affiliation_or_authors": "Keqi Zhu · Zhengyao Wang · Yue Gao 等",
+      "one_liner": "因果关节模型扣臂控编码器干扰，不重训全身策略让真机人形打进18/24台球长切球",
+      "abs_url": "https://arxiv.org/abs/2612.16075"
+    },
+    {
+      "arxiv_id": "2612.16123",
+      "route": "端到端 VLA",
+      "title": "How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies",
+      "affiliation_or_authors": "Ruoyu Wang · Mingyu Ma · Wenqi Ren 等",
+      "one_liner": "候选动作分歧定初视野+夹爪与腕图驱动隐半马尔可夫模型动态调块长，解决长块迟钝短块抖动",
+      "abs_url": "https://arxiv.org/abs/2612.16123"
+    }
+  ]
+});

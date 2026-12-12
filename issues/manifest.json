@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-12",
+    "issue_no": "NO.14 · 2026.12.12",
+    "editor_headline": "代码即动作0.9秒实时控机，互联网视频解耦隐动作暴涨23点",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：PyRUA-Coder 1.0、MiDiVLA 领衔，31ms预演VLA、Emelia与CanonMimic齐发。",
+    "route_focus": "代码残差推理实时控机 / 多尺度解耦隐动作 / 31ms世界模型预演VLA / 跨本体规范接口与自进化库",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-12.js",
+    "json": "issues/2026-12-12.json"
+  },
+  {
     "date": "2026-12-11",
     "issue_no": "NO.13 · 2026.12.11",
     "editor_headline": "纯CUDA仿真破百万FPS，腾讯分层常驻X-agent落地",
