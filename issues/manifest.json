@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-13",
+    "issue_no": "NO.15 · 2026.12.13",
+    "editor_headline": "百卡时炼出人形自主，单次前向让4B模型20Hz控机",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：BodyHarness、Unified-RUA 领衔，黑盒物理动作蒸馏与因果世界模型齐发。",
+    "route_focus": "百卡时人形Harness / 原生连续轨迹RUA / 跨家族黑盒动作蒸馏 / 因果世界模型蒸馏与双路记忆VLA",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-13.js",
+    "json": "issues/2026-12-13.json"
+  },
+  {
     "date": "2026-12-12",
     "issue_no": "NO.14 · 2026.12.12",
     "editor_headline": "代码即动作0.9秒实时控机，互联网视频解耦隐动作暴涨23点",
