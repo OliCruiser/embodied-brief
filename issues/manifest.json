@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-14",
+    "issue_no": "NO.16 · 2026.12.14",
+    "editor_headline": "纯仿真渲染与人手视频破数据墙，LeCun拆解世界模型",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：RobotDLSS 与纯人手 WAM 领衔，EgoExoWM、FlashRUA 及全尺寸人形真机齐发。",
+    "route_focus": "单步仿真渲染Sim2Real / 1.75万小时纯人手WAM / Ego-Exo因子化世界模型 / 视觉Token路由与全尺寸人形感知行走",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-14.js",
+    "json": "issues/2026-12-14.json"
+  },
+  {
     "date": "2026-12-13",
     "issue_no": "NO.15 · 2026.12.13",
     "editor_headline": "百卡时炼出人形自主，单次前向让4B模型20Hz控机",
