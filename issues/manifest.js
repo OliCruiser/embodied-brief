@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-15",
+    "issue_no": "NO.17 · 2026.12.15",
+    "editor_headline": "从训权重到传Skill：显式技能与亚秒级RUA霸榜HF",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：OpenSauce 与 Lento 1.0 领衔 HF 具身霸榜，双臂时序、视频数据池与人形齐发。",
+    "route_focus": "显式Skill迁移免重训 / 极简ARI实时RUA / 双臂协作分块泄漏 / 视频世界模型数据平台 / 人形异构几何与激光自改进",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-15.js",
+    "json": "issues/2026-12-15.json"
+  },
+  {
     "date": "2026-12-14",
     "issue_no": "NO.16 · 2026.12.14",
     "editor_headline": "纯仿真渲染与人手视频破数据墙，LeCun拆解世界模型",
