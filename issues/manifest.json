@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-16",
+    "issue_no": "NO.18 · 2026.12.16",
+    "editor_headline": "告别纯像素幻觉：3D几何注入WAM，人形评测撕开真机鸿沟",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：AuxGeoWAM/TAM/ScaleMore 共推 3D 几何运动，CurrentDojo 揭人形 51 分落差。",
+    "route_focus": "WAM训练期3D几何去噪 / 人形灵巧手真机大模型评测 / 3D点轨与物体运动Scaling / 物理练习场与Agent协同进化 / 人形约束安全RL",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-16.js",
+    "json": "issues/2026-12-16.json"
+  },
+  {
     "date": "2026-12-15",
     "issue_no": "NO.17 · 2026.12.15",
     "editor_headline": "从训权重到传Skill：显式技能与亚秒级RUA霸榜HF",
