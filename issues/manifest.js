@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-17",
+    "issue_no": "NO.19 · 2026.12.17",
+    "editor_headline": "10万小时统一WAM登场，零传感器力控与物理沙盒破局",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：地平线发 HWM-0 统一世界模型，ExTra 免力传感器翻倍 π0.5 真机接触成功率。",
+    "route_focus": "10万小时统一世界动作模型 / 免力传感器柔顺力控残差 / 灵巧手物理一致性WAM / 多视角边缘专家降算力 / 物理沙盒排练与RSI考场",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-17.js",
+    "json": "issues/2026-12-17.json"
+  },
+  {
     "date": "2026-12-16",
     "issue_no": "NO.18 · 2026.12.16",
     "editor_headline": "告别纯像素幻觉：3D几何注入WAM，人形评测撕开真机鸿沟",
