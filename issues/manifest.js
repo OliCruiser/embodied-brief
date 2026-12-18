@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-18",
+    "issue_no": "NO.20 · 2026.12.18",
+    "editor_headline": "WAM甩掉视频生成，互联网预训与真机在线RL齐发力",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：英伟达凭1M网关免生视频降延迟5倍，字节北大8.5万小时网视频预训夺榜。",
+    "route_focus": "潜态网关免视频生成WAM / 8.5万小时互联网视频预训VLA / 真机在线RL+RSI / 世界模型评测祛魅 / 挂钟实时RUA与以人为中心安全基准",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-18.js",
+    "json": "issues/2026-12-18.json"
+  },
+  {
     "date": "2026-12-17",
     "issue_no": "NO.19 · 2026.12.17",
     "editor_headline": "10万小时统一WAM登场，零传感器力控与物理沙盒破局",
