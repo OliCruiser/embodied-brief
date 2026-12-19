@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-19",
+    "issue_no": "NO.21 · 2026.12.19",
+    "editor_headline": "动作专家免去噪、RUA砍八成算力：效率账今天算到底",
+    "editor_deck": "今日 8 篇精选与 8 条快讯：北大把动作专家压成一次前向，新加坡国立把 RUA 训练成本砍掉八成。",
+    "route_focus": "免去噪动作专家 / RUA 强化学习降本 / 流式跨本体世界模型 / 抽象目标执行基准 / 真机无人值守自进化",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-19.js",
+    "json": "issues/2026-12-19.json"
+  },
+  {
     "date": "2026-12-18",
     "issue_no": "NO.20 · 2026.12.18",
     "editor_headline": "WAM甩掉视频生成，互联网预训与真机在线RL齐发力",

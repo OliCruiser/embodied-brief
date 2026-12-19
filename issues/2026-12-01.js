@@ -146,10 +146,9 @@ window.__registerBriefIssue && window.__registerBriefIssue("2026-12-01", {
       "fig_path": "issues/media/2026-12-01/2611.37674.png",
       "fig_guide": "看图：左柱图显示 M-WAM 延迟压到 81.4ms（快过 Fast-WAM 近 3 倍），右图橘色/青色 3D 轨迹贴合抓放全程。",
       "grounding": "真机+仿真 (ARX5 双臂 2×LingBot-VA · RoboTwin 93.1%)",
-      "code_status": "项目页已开",
+      "code_status": "待公开",
       "abs_url": "https://arxiv.org/abs/2611.37674",
-      "pdf_url": "https://arxiv.org/pdf/2611.37674",
-      "project_url": "https://whuzhaodingyi.github.io/M-WAM/"
+      "pdf_url": "https://arxiv.org/pdf/2611.37674"
     }
   ],
   "community_pulse": [
