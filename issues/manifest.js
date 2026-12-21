@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-21",
+    "issue_no": "NO.23 · 2026.12.21",
+    "editor_headline": "视频损失不能省，孪生不校准上不了真机",
+    "editor_deck": "今日 2 篇头版与 6 篇精选：200 多个 WAM 消融证明砍掉视频损失就塌，数字孪生靠真机日志校准后六套拼图全对。",
+    "route_focus": "WAM 设计消融 / 真机闭环数字孪生 / 自适应执行步长 / 一步出动作 / 几何动作效应 / 视觉 token 压缩 / 传送带基准 / 无力传感器柔顺控制",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-21.js",
+    "json": "issues/2026-12-21.json"
+  },
+  {
     "date": "2026-12-20",
     "issue_no": "NO.22 · 2026.12.20",
     "editor_headline": "人机协作帮倒忙，动作先彩排再出手",
