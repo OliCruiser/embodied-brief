@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-22",
+    "issue_no": "NO.24 · 2026.12.22",
+    "editor_headline": "开源智能体有了配方，触觉改成外挂",
+    "editor_deck": "今日 2 篇头版与 6 篇精选：两个开源机器人智能体配方同日公开，冻结 VLA 外挂触觉把真机成功率抬了 13.75 点。",
+    "route_focus": "开源机器人智能体配方 / 触觉高频改写 / 人形数据合成 / 面向控制器的重定向 / 阶段锚点回放 / 常驻运行时 / 训练期触觉",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-22.js",
+    "json": "issues/2026-12-22.json"
+  },
+  {
     "date": "2026-12-21",
     "issue_no": "NO.23 · 2026.12.21",
     "editor_headline": "视频损失不能省，孪生不校准上不了真机",
