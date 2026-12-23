@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-23",
+    "issue_no": "NO.25 · 2026.12.23",
+    "editor_headline": "试错搬进仿真，机械臂不再停下等模型",
+    "editor_deck": "今日 2 篇头版与 6 篇精选：仿真试错记录让真机少走 62.0% 动作段，异步框架让 LIBERO 回合快 1.45 倍。",
+    "route_focus": "仿真试错迁移 / 异步运行时 / 脚本示范冷启动 / 从零世界动作模型 / 运行时综述 / 智能体造基准 / 灵巧两层架构 / 物体槽位世界模型",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-23.js",
+    "json": "issues/2026-12-23.json"
+  },
+  {
     "date": "2026-12-22",
     "issue_no": "NO.24 · 2026.12.22",
     "editor_headline": "开源智能体有了配方，触觉改成外挂",
