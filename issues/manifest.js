@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-25",
+    "issue_no": "NO.27 · 2026.12.25",
+    "editor_headline": "动作生成一次前向，智能体先在模型里排练",
+    "editor_deck": "今日 2 篇头版 6 篇精选：一次前向把流策略去噪摊到重规划之间；智能体先在自带世界模型里彩排再上真机。",
+    "route_focus": "单次前向动作生成 / 自带世界模型排练 / 泛化基准 / 视触觉手部建模 / 手锚点触觉策略 / 无文本决策智能体 / 可打印触觉指尖 / 无标签视频循环一致性",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-25.js",
+    "json": "issues/2026-12-25.json"
+  },
+  {
     "date": "2026-12-24",
     "issue_no": "NO.26 · 2026.12.24",
     "editor_headline": "一条生成视频学一个任务，任务池放大 64 倍",
