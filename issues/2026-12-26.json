@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-26",
+  "issue_no": "NO.28 · 2026.12.26",
+  "editor_headline": "配平之后 WAM 赢多输少，机器人先在世界里练",
+  "editor_deck": "今日 2 篇头版 6 篇精选：同骨干同数据比 WAM 与 VLA；一条示范生成一个可练的世界，真机五任务 18%→66%。",
+  "route_focus": "WAM 对 VLA 受控对比 / 视频生成加物理仿真的混合世界 / 自改进平台与 harness / 双五指手真机评测 / 人形中训练 / 具身执行效率 / 跨仿真器强化学习 / 视角组合世界模型",
+  "source_window": "arXiv cs.RO 12/25 新文 89 篇 · Hugging Face Daily Papers · 社区公开检索（小红书未实采）",
+  "lead_papers": [
+    {
+      "arxiv_id": "2612.41454",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "authors_short": "Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu, Yuanhao Guo, Junyi Hu, Weijia Wu, Zhenxiong Tan, Weihao Yu",
+      "affiliation": "北京大学 · 南方科技大学 · 新加坡国立大学",
+      "route": "World Model · WAM",
+      "verdict_title": "同一套动作头和数据：WAM 114 任务赢 62",
+      "pain": "WAM 和 VLA 谁更强一直说不清：以往对比里骨干、动作头、训练数据全都不同，赢了也不知道赢在哪。",
+      "bet": "把动作专家、数据和训练日程全部配平，只换骨干：Qwen3-VL-8B 对 Wan2.2-5B，看视频监督值多少。",
+      "io_spec": "图像+指令+本体状态→各自骨干（8B 视觉语言 / 5B 视频 DiT）→638M 流匹配动作头→32 步动作块",
+      "fig_path": "issues/media/2026-12-26/2612.41454.png",
+      "fig_guide": "看图：左为两套骨干加同款 638M 动作头，右为七项评测成功率（W-WAM 全部更高）。",
+      "grounding": "北京大学 · 南方科技大学 · 新加坡国立大学；真机 Franka Research 3 单臂四任务各 25 次：W-WAM 100 次成 78 次，Q-VLA 72 次，外部参照 π0.5 93 次；加干扰物 360 次，40% 对 26.67% · 仿真 114 个任务胜 62、平 20、负 32；LIBERO-Plus 71.05 对 64.62，LIBERO-Pro 43.55 对 34.47，差距从 1.05 点拉到 9.08 点 · 换背景时反过来（39.41% 对 79.37%），换指令时 88.87% 对 44.70% · 差距来自视频监督：六种设置涨 10.65–16.00 点，去掉就全输 · 数据翻倍、轮数减半：W-WAM 60.25→64.92%，Q-VLA 57.25→51.50% · 每块推理 80.06 毫秒（Q-VLA 63.64）· 局限：带原生预训练的 π0.5 在 Plus 84.68%、Pro 58.52%，两套都追不上；真机四任务各赢两个",
+      "code_status": "代码已开 · 论文未提项目页",
+      "abs_url": "https://arxiv.org/abs/2612.41454",
+      "pdf_url": "https://arxiv.org/pdf/2612.41454",
+      "code_url": "https://github.com/iPPLab/WAM-vs-VLA"
+    },
+    {
+      "arxiv_id": "2612.40964",
+      "title": "MoRA-World: A World Robots Can Practice In",
+      "authors_short": "Ye Fang, Shuai Yang, Xin Ma, Yixuan Li, Dongzhou Cheng, Gengxiong Zhuang, Weizhi Xue, Taoran Yi, Chufeng Tang, Jiaxing Huang",
+      "affiliation": "MORPHI World Model Team",
+      "route": "World Model · WAM",
+      "verdict_title": "一条示范变一个世界：真机五任务 18%→66%",
+      "pain": "机器人学策略缺环境：真机试错要反复复位，物理仿真外观假，纯视频世界模型抓握几何又对不上。",
+      "bet": "让物理引擎管接触和物体运动，视频模型只管把白盒画面渲染成真实三路视角，缺什么几何就用多少引导。",
+      "io_spec": "首帧+动作+四级几何引导→H3 视频模型 4 步去噪→头与左右腕三路同步画面→训练策略/闭环评测",
+      "fig_path": "issues/media/2026-12-26/2612.40964.png",
+      "fig_guide": "看图：上为七个平台加人手的预训练视频与白盒数据，中为三路渲染流程，下为 24 帧遥操作与 18%→66%。",
+      "grounding": "MORPHI World Model Team（HF 标注 ShangHai Moqi Intelligent Technology）；底座 MiniMax H3 视频模型，预训练 5,175 小时、七个机器人平台加人手，动作统一成相机坐标系 20 维双臂；白盒数据 29,114 段 · 蒸馏到每块 4 步去噪，VR 遥操作 24 帧/秒 · OMP：一条示范→编码智能体写任务程序→仿真换布局并物理校验→渲染头与双腕三路画面 · 真机三桌面任务（双臂 YAM，各 10 次）：分拣水果 3/10→8/10、放瓶入盘 2/10→7/10、关抽屉 4/10→8/10；两个移动任务（π0.5 预训练 132 小时真机数据）0/10→6/10 与 4/10，五任务平均 18%→66% · 闭环评测 87 组配对：仿真与真机成功率相关 0.980、平均绝对误差 3.7%，最大偏差是陌生冰箱抓瓶 75.0% 对 91.7% · 局限：视角记忆会留着物体旧位置；桌面只测五种布局；策略排序是否一致未验",
+      "code_status": "代码与项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.40964",
+      "pdf_url": "https://arxiv.org/pdf/2612.40964",
+      "code_url": "https://github.com/morphi-ai/MoRA-World",
+      "project_url": "https://morphi-ai.github.io/world-engine/"
+    }
+  ],
+  "radar_papers": [
+    {
+      "arxiv_id": "2612.39353",
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "authors_short": "Guanxu Chen, Qihao Lin, Jingyi Yang, Xiaoya Lu, Xuhao Hu, Bo Zhang, Xia Hu, Zhuan Shi, Jing Shao",
+      "affiliation": "上海人工智能实验室 · 上海交通大学 · 复旦大学",
+      "route": "自改进 · RSI",
+      "verdict_title": "改 harness 比改权重灵：pKa 有效率 25%→100%",
+      "pain": "递归自我改进的平台各管一半：RSIHub 能拼搜索算子但接不上外部环境，RSIGym 给预算却不让改算法。",
+      "bet": "把每轮拆成观察、修改、实验三段和三个可编程过渡，整个子循环还能当父循环的一个算子；所有外部交互只走一道带权限和预算的门。",
+      "io_spec": "可改对象（代码/harness/权重/算法）+目标→统一循环提出修改→统一门控调设备、仿真器与评测器→结果回灌下一轮",
+      "fig_path": "issues/media/2026-12-26/2612.39353.png",
+      "fig_guide": "看图：左为可改对象与三种循环组合，中为观察-修改-实验三段环，右为门后的设备、观测与评测器。",
+      "grounding": "上海人工智能实验室 · 上海交通大学 · 复旦大学；统一循环把每轮分成观察、修改、实验三段，三个过渡可编程，子循环可整体注册成父循环的一个算子；统一门控按权限和预算放行 CPU/GPU、KVM 桌面、容器、3D 仿真器与仪器，保留测试集隔离 · 化学 pKa 估计从改权重换成改 harness，有效预测 25.0%→100.0% · AISLE 科学发现任务上在线改写搜索算法，配色误差最多降 24.1% · ROADEF 2026 路由赛三层监督带 GPT-6.2-Sol 拿到 73 支人类队伍里第 11 名 · 交互环境：OSWorld 开发集 0.0%→20.0%（三层 4 轮），RoboCasa365 训练 SmolVLA，验证集 4.2%→8.3%、保留测试集 0.0%→8.3%（两层 12 轮）· 局限：机器人侧只有仿真，RoboCasa365 测试集 8.3% 仍很低",
+      "code_status": "代码与项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.39353",
+      "pdf_url": "https://arxiv.org/pdf/2612.39353",
+      "code_url": "https://github.com/biuboomc/Multivac-RSI",
+      "project_url": "https://biuboomc.github.io/multivac-rsi-site/"
+    },
+    {
+      "arxiv_id": "2612.40532",
+      "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+      "authors_short": "WorldEngine Team（核心贡献者与分工见论文第 23 页）",
+      "affiliation": "WorldEngine AI 团队",
+      "route": "灵巧与跨本体",
+      "verdict_title": "双手五指真机榜：最好 45.2%，最差 4.8%",
+      "pain": "前沿模型能不能直接控两只五指手？以往评测多在仿真或只用平行夹爪，任务只有个位数。",
+      "bet": "同一套 15 个工具的 harness、33 个任务、每个模型每任务 10 次，由人按步骤表逐次判分，再做三组拆能力的消融。",
+      "io_spec": "三路相机图+文本状态报告→模型回 1–6 个工具调用（至多一个动作）→harness 按机器人模型校验并执行→新图与实测报告",
+      "fig_path": "issues/media/2026-12-26/2612.40532.png",
+      "fig_guide": "看图：左为双臂机器人与一次决策的观测-调用-校验闭环，右为七个模型的成功率与十次全成任务数。",
+      "grounding": "WorldEngine AI 团队；真机两台七关节 Marvin M6-S CCS-696 臂，各配 20 关节 Wuji Hand 2 五指手，头部 RealSense D455 带深度、腕部各一路 RGB；33 个任务、19 个核心任务，每任务 10 次、限时 40 分钟，人工按步骤表判分，共 4,305 次 · 全量 harness：GPT-6.3 Astra 45.2%（330 次成 149 次）、GPT-6.2 Astra 35.5%、Claude Opus 5.5 9.1%、Gemini 4 Carbon 4.8% · 最好的模型 22 个任务至少成一次，只有 5 个十次全成；四成以上试次一步没完成；挂锁任务 70 次里 50 次钥匙出了盒，没有一次插进锁孔 · 自报完成有误：Claude Opus 5.5 33 次错 14 次 · 消融：去掉深度不降成功率，深度和标定都去掉降 10.8 点，再去掉手型库平均降 6.8 点 · 局限：没有训练策略作对照；推理档位调高后两个模型大部分时间在等回复，反而更差",
+      "code_status": "harness 代码与榜单博客已开",
+      "abs_url": "https://arxiv.org/abs/2612.40532",
+      "pdf_url": "https://arxiv.org/pdf/2612.40532",
+      "code_url": "https://github.com/worldEngineDev/WEDex-Harness",
+      "project_url": "https://worldengine.ai/wedex/"
+    },
+    {
+      "arxiv_id": "2612.40758",
+      "title": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+      "authors_short": "Ming Yang, Lulu Tang, Zhaowei Lu, Xin Deng, Hao Ji, Jingming Wu, Siyu Chen, Xinrun Xu, Yibo Peng, Ziluo Ding, Zhiyuan Xu, Jian Tang, Tiejun Huang",
+      "affiliation": "北京大学 · 北京人形机器人创新中心 · 北京智源人工智能研究院",
+      "route": "灵巧与跨本体",
+      "verdict_title": "同样 2 小时真机数据：GR00T 50%→84%",
+      "pain": "长程全身移动操作要连贯示范，遥操作采集贵；网上视频既不对场景也不对动作，直接拿来迁移效果不稳。",
+      "bet": "在预训练和真机后训练之间插一段人中训练：让人在目标场景里直接做任务，用穿戴设备同步采第一视角、全身和手指动作。",
+      "io_spec": "第一视角图像+本体状态→策略输出 29 个身体关节、躯干朝向与 12 路手部通道→全身控制器跟踪；Jetson Thor 板载推理",
+      "fig_path": "issues/media/2026-12-26/2612.40758.png",
+      "fig_guide": "看图：上为互联网数据对照、人中训练与闭环控制三段，下为穿戴采集设备与 47 维共享动作接口。",
+      "grounding": "北京大学 · 北京人形机器人创新中心 · 北京智源人工智能研究院；真机为天工 3.0 人形机器人配 Reno2 灵巧手，头部 Orbbec Gemini 336 相机，板载 Jetson Thor 推理；穿戴采集用 PICO 4 Ultra 头显、Noitom 惯性动捕服与 Manus 手套 · 目标环境采约 25 小时人类数据，真机数据靠遥操作，预算从 10 分钟扫到 360 分钟 · 五个长程任务（挪椅子、捡瓶扔纸团、走到垃圾桶丢垃圾、开门取遥控器放回、挪黑板），每任务真机与 Isaac Lab 仿真各 10 次 · 同样 2 小时真机数据：GR00T N1.7 从 50% 升到 84%，FasterWAM 从 34% 升到 76%；追平纯真机训练最多省 66.7% 采集时间 · 三类五种监督接口里机器人关节空间标签最准；人类数据只给 1 小时几乎没收益，5、10、25 小时单调上涨 · 局限：每任务只有 10 次；人类数据要在目标场景重采",
+      "code_status": "项目页已开 · 论文未提代码",
+      "abs_url": "https://arxiv.org/abs/2612.40758",
+      "pdf_url": "https://arxiv.org/pdf/2612.40758",
+      "project_url": "https://hi-h2h.github.io/"
+    },
+    {
+      "arxiv_id": "2612.40954",
+      "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+      "authors_short": "Yichong Zhang, Jiayi Qian, Yanxiang Zhu, Zizhuo Wang, Jason Jabbour, Zishen Wan",
+      "affiliation": "哥伦比亚大学 · 佐治亚理工学院 · 哈佛大学",
+      "route": "系统与效率",
+      "verdict_title": "共跑互相拖慢：控制 P99 从 6.7 涨到 21.9 毫秒",
+      "pain": "策略越强算力越吃紧，但效率数字没法比：各家的统计口径不同，高层策略和底层控制共跑时的互相拖慢也没人测。",
+      "bet": "先定一份测量契约：推理和任务两级延迟、能耗都和成功率一起报，再用同一输入的单独运行做基线，把共跑的干扰单独量出来。",
+      "io_spec": "策略调用+控制更新请求→统一契约记录每次调用、每个动作块的延迟与能耗→任务级时间、能耗和成功率→性能模型与调度器",
+      "fig_path": "issues/media/2026-12-26/2612.40954.png",
+      "fig_guide": "看图：左为单独跑与共跑的落地成功（44/50 对 28/50），右为共享 GPU 上高层策略与 20 毫秒一次的控制。",
+      "grounding": "哥伦比亚大学 · 佐治亚理工学院 · 哈佛大学；覆盖 7 个低频策略、3 个高频控制器和 4 组共跑，基准含 LIBERO-Spatial、RoboTwin、RoboCasa、SimplerEnv 与真机，运行时五种，硬件为 H100、Jetson AGX Thor、Orin · 把失败回合也算进去，π0.5 在 RoboTwin 上每次成功的 GPU 能耗从 DM0.5 的 0.77 倍变成 3.84 倍 · 共跑干扰：Jetson Thor 上 SONIC 的 P99 响应从 6.7 毫秒涨到 21.9 毫秒，仿真落地成功从 44/50 掉到 28/50 · 推理快不等于任务快：单次调用快 26 倍，任务只快 1.02 倍 · Policy Backbone 调度后控制 P99 响应最多降 5.8 倍（Thor）、3.0 倍（H100）、2.8 倍（Orin），落地成功回到 47/50 · 真机 π0.5 + Franka 抓方块：请求中位 63.69 毫秒 · 局限：落地成功只在仿真里测，真机只有一个抓取任务",
+      "code_status": "代码与项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.40954",
+      "pdf_url": "https://arxiv.org/pdf/2612.40954",
+      "code_url": "https://github.com/wan-research-group/EmbodiedPerf",
+      "project_url": "https://wan-research-group.github.io/EmbodiedPerf/"
+    },
+    {
+      "arxiv_id": "2612.39578",
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "authors_short": "Yuxue Yang, Chenjie Cao, Yisu Zhang, Xuhui Zuo, Yuyang Yin, Junta Wu, Lue Fan, Chunchao Guo, Tengfei Wang, Zhaoxiang Zhang",
+      "affiliation": "中国科学院自动化研究所 · 中国科学院大学 · 腾讯混元",
+      "route": "World Model · WAM",
+      "verdict_title": "打乱视角顺序照样稳：重访得分 94.88",
+      "pain": "生成式世界模型要么按视角一张张出、轨迹不顺，要么按视频连续生成、过渡帧白算，重访和换路线就对不上。",
+      "bet": "把视角从连续片段里解耦成一次前向里任意拼的帧，再用相机位姿的排序替掉帧序号做位置编码，三维先验只当渲染引导。",
+      "io_spec": "参考图+目标相机位姿+点云或 3DGS 渲染引导→视频扩散模型（WorldVerse-AR 为 4 步自回归）→指定视角的画面",
+      "fig_path": "issues/media/2026-12-26/2612.39578.png",
+      "fig_guide": "看图：(a) 单图出新视角，(b) 轨迹与离散视角一次出，(c) 重访保持一致，(d) 只给相机多路线探索。",
+      "grounding": "中国科学院自动化研究所 · 中国科学院大学 · 腾讯混元；Orbia v1.1 单图世界探索榜 720 例总分 77.41，开源第一（WorldCrafter 75.24），但闭源 Atlas 81.19 更高；控制对齐 91.71、输入保持 78.13、生成内容持久 87.88 · WorldExam 场景重访：返回成功率 1.000、PSNR 26.69、SSIM 0.819、得分 94.88（NeoVerse 88.97）· 稀疏视角新视角合成 DL3DV：PSNR 18.52（SEVA 16.88）；把目标视角顺序打乱后 18.82 几乎不变，FixAnything 从 17.36 掉到 13.96 · 3DGS 增强在 3/6/9 个参考视角下 PSNR 16.93/19.11/20.68 · 局限：只做静态场景，不建模物体运动和物理交互；上游位姿误差会带偏对齐；80 帧要 8 张 H20 跑 35.3 秒",
+      "code_status": "代码与项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.39578",
+      "pdf_url": "https://arxiv.org/pdf/2612.39578",
+      "code_url": "https://github.com/YuxueYang1204/WorldVerse",
+      "project_url": "https://world-verse.github.io"
+    },
+    {
+      "arxiv_id": "2612.41437",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "authors_short": "Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng, Changwei Peng, Hao Lin, Chunyang Zhu, Zhen Guo, Zhanpeng Huang, Chao Yu, Yu Wang",
+      "affiliation": "清华大学 · Striding AI · Infinigence-AI 等九家",
+      "route": "Agentic · Harness",
+      "verdict_title": "七个仿真器纯强化学习：真机开抽屉 3/10→8/10",
+      "pain": "机器人使用智能体靠在线强化学习学操作，但几千个任务常挤在同一个仿真器里，物理世界只有一个模型，泛化上不去。",
+      "bet": "跨七个仿真器、五个物理引擎、十种本体一起练：统一坐标与动作分块放进 harness，再用前沿采样课程盯住当前能力的边界。",
+      "io_spec": "多视角 RGB-D+指令+本体状态→27B 模型用工具查询三维坐标并分块下指令→仿真或真机执行→画面与状态回灌",
+      "fig_path": "issues/media/2026-12-26/2612.41437.png",
+      "fig_guide": "看图：(a) 七个仿真器的训练，(b) 四种真机平台零样本任务，(c) 仿真、通用能力与真机耗时。",
+      "grounding": "清华大学 · Striding AI · Infinigence-AI 等九家；从 Qwen3.8-27B 出发只做在线强化学习，13,890 个场景、332 个任务、七个仿真器、五个物理引擎、十种本体 · 四个基准平均 80.0%（基座 19.9%），LIBERO 89.0%、零样本 LIBERO-PRO 88.3%、RoboTwin 2.0 75.9%、没见过的 RoboUniverse 34.0%；单回合 token 从 4.08 万降到 1.01 万 · 仿真器越多扰动掉得越少：1 个 −6.4 点、2 个 −1.2 点、5 个 −0.7 点、7 个 +2.0 点 · 真机零样本（单/双 Franka FR3、ARX X5、YAM，各 10 次）：开抽屉 3/10→8/10（GPT-6 Astra 9/10），套杯 2/10→10/10；放黄物入盘端到端 67.5 秒，Astra 207.3 秒 · 通用能力七项平均 81.96%，与基座 81.82% 持平 · 局限：harness 只覆盖刚性臂加平行夹爪，不支持人形、灵巧手和触觉",
+      "code_status": "代码、模型权重与项目页已开",
+      "abs_url": "https://arxiv.org/abs/2612.41437",
+      "pdf_url": "https://arxiv.org/pdf/2612.41437",
+      "code_url": "https://github.com/RLinf/RLinf/tree/reproduce/rua-r1",
+      "project_url": "https://rua-r1.github.io"
+    }
+  ],
+  "community_pulse": [
+    {
+      "topic_title": "HF 日榜：自改进 harness 霸榜，具身最高 +47",
+      "platform_source": "HF 社区高票（RSIBench +101 · Multivac-RSI +47 · RSI-Galaxy +30 · MoRA-World +17 · WAM-vs-VLA +12）",
+      "heat_label": "HF 日榜",
+      "hot_take": "今天 HF 日榜 50 条里具身相关约 11 条；榜首是 +101 的 RSIBench，第四是 +47 的 Multivac-RSI，加上 +30 的 RSI-Galaxy，前十里三条都在讲智能体自己改自己的 harness。",
+      "sober_note": "内参冷思考：榜首 RSIBench 测出 Claude Opus 5 改 harness 在保留任务上只涨 8.33 点、GPT-5.5 只涨 0.55 点；Multivac-RSI 机器人侧只有仿真，RoboCasa365 测试集 8.3%。",
+      "source_url": "https://huggingface.co/papers/2612.41450"
+    },
+    {
+      "topic_title": "WAM 还是 VLA：同一天两篇对着打",
+      "platform_source": "公开检索聚合（arXiv 12/24 新文 + HF 社区高票；小红书无登录态、未实采）",
+      "heat_label": "路线之争",
+      "hot_take": "同一天两篇在争同一件事：WAM-vs-VLA 配平骨干和数据后说 WAM 赢多输少；Multivac-RSI、WorldVerse、MoRA-World 都把视频生成当底座，HF 票 +47、+36、+17。",
+      "sober_note": "内参冷思考：WAM-vs-VLA 里换背景时 WAM 反而输（39.41% 对 79.37%），两套都追不上带原生预训练的 π0.5；WorldVerse 只做静态场景，80 帧要 8 张 H20 跑 35.3 秒。",
+      "source_url": "https://arxiv.org/abs/2612.41454"
+    },
+    {
+      "topic_title": "人形数据：一天 10 篇全身移动操作",
+      "platform_source": "公开检索聚合（arXiv 12/24 新文，48 篇候选里 10 篇标题含人形或全身）",
+      "heat_label": "10 篇人形",
+      "hot_take": "48 篇候选里 10 篇在做人形全身移动操作：Hi-H2H 用穿戴设备采人做任务再中训练，AWKN-Mark 按阶段给分，YanLing 用接触表示做重定向，PPATO 把跟踪策略塞进轨迹优化。",
+      "sober_note": "内参冷思考：真机样本都小——Hi-H2H 每任务 10 次、AWKN-Mark 真机只校了四个任务；Hi-H2H 的人类数据要在目标场景重采，AWKN-Mark 的阶段分只在同成功率时才显出差别。",
+      "source_url": "https://arxiv.org/abs/2612.40758"
+    },
+    {
+      "topic_title": "机器人使用智能体：评测开始比失败方式",
+      "platform_source": "公开检索聚合（arXiv 12/23–12/25 新文；小红书无登录态、未实采）",
+      "heat_label": "4 篇 RUA",
+      "hot_take": "WEDex 让七个前沿模型真机控两只五指手，4,305 次里最好 45.2%；RUA-R1 证明换着仿真器练能零样本上真机；RUA-Forget 发现打滑后清空对话能多成 44.3 点。",
+      "sober_note": "内参冷思考：WEDex 四成以上试次一步没完成，最好模型 22 个任务里只有 5 个十次全成；RUA-R1 真机每任务 10 次且只支持平行夹爪；RUA-Forget 清空对话在握稳时反掉 42.0 点。",
+      "source_url": "https://arxiv.org/abs/2612.40532"
+    }
+  ],
+  "wire_papers": [
+    {
+      "arxiv_id": "2612.41209",
+      "route": "灵巧与跨本体",
+      "title": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
+      "affiliation_or_authors": "Haoyin Fan, Yifan Zhang, Xu Yang, Zilong Huang, Xianyu Shu, Longtao Zeng 等",
+      "one_liner": "18 任务 62 阶段：61 组同成功率对比里 48 组靠阶段分分出高下",
+      "abs_url": "https://arxiv.org/abs/2612.41209"
+    },
+    {
+      "arxiv_id": "2612.40948",
+      "route": "端到端 VLA",
+      "title": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
+      "affiliation_or_authors": "Wenzhi He, Yang Li",
+      "one_liner": "H20 上 3.2 秒重组合成一条样本；π0.5 82.7% 对 72.4%",
+      "abs_url": "https://arxiv.org/abs/2612.40948"
+    },
+    {
+      "arxiv_id": "2612.41243",
+      "route": "灵巧与跨本体",
+      "title": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+      "affiliation_or_authors": "Minghua Liu, Bingqing Zhao, Han Yu, Yuchen Huang 等",
+      "one_liner": "接触表示做重定向：47 类物体引导回放 84.5%，Unitree G1 真机开冰箱",
+      "abs_url": "https://arxiv.org/abs/2612.41243"
+    },
+    {
+      "arxiv_id": "2612.41181",
+      "route": "Agentic · Harness",
+      "title": "When Should Robot-Use Agents Forget?",
+      "affiliation_or_authors": "Yi Zhang, Linseng Zhang, Xiqiao Xiong, Xiang Fan, Hongwei Du",
+      "one_liner": "打滑后清空对话 +44.3 点、握稳时 −42.0 点；中途抢占把 12.1% 拉到 64.3%",
+      "abs_url": "https://arxiv.org/abs/2612.41181"
+    },
+    {
+      "arxiv_id": "2612.40755",
+      "route": "力控与触觉",
+      "title": "A 28nm Tactile-to-Control Processor Enabling 4.6-ms, 1.4-mJ/Loop Agile Reaction for Scalable Dexterous-Hand Sensing",
+      "affiliation_or_authors": "Shuyuan Zhang, Zizhu Chen, Tengxun Ye, Yuan Yin 等",
+      "one_liner": "4.6 毫秒、1.4 毫焦每环：能效比旗舰 AI MCU 高 62 倍",
+      "abs_url": "https://arxiv.org/abs/2612.40755"
+    },
+    {
+      "arxiv_id": "2612.41247",
+      "route": "灵巧与跨本体",
+      "title": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+      "affiliation_or_authors": "Wenxuan Ma, Jens Beißwenger, Anna Manasyan, Georg Martius, Wieland Brendel",
+      "one_liner": "带物体的全身重定向：OMOMO 87.2% 成功，物体跟踪误差减半",
+      "abs_url": "https://arxiv.org/abs/2612.41247"
+    },
+    {
+      "arxiv_id": "2612.39800",
+      "route": "灵巧与跨本体",
+      "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+      "affiliation_or_authors": "Xinyu Lian, Jian Mao, Wanshui Gan, Jinghao Yan 等 · 上海人工智能实验室",
+      "one_liner": "自回归生成可直接仿真的带关节资产，轨迹训出的策略能迁到真物",
+      "abs_url": "https://arxiv.org/abs/2612.39800"
+    },
+    {
+      "arxiv_id": "2612.39846",
+      "route": "端到端 VLA",
+      "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+      "affiliation_or_authors": "Wanshui Gan, Jinghao Yan, Kaixu Chen, Xinyu Lian 等 · 上海人工智能实验室",
+      "one_liner": "单张未标定 RGB 重建可执行 3D 程序，六个数据集上胜过五个专用深度模型",
+      "abs_url": "https://arxiv.org/abs/2612.39846"
+    }
+  ]
+}

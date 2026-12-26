@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-26",
+    "issue_no": "NO.28 · 2026.12.26",
+    "editor_headline": "配平之后 WAM 赢多输少，机器人先在世界里练",
+    "editor_deck": "今日 2 篇头版 6 篇精选：同骨干同数据比 WAM 与 VLA；一条示范生成一个可练的世界，真机五任务 18%→66%。",
+    "route_focus": "WAM 对 VLA 受控对比 / 视频生成加物理仿真的混合世界 / 自改进平台与 harness / 双五指手真机评测 / 人形中训练 / 具身执行效率 / 跨仿真器强化学习 / 视角组合世界模型",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-26.js",
+    "json": "issues/2026-12-26.json"
+  },
+  {
     "date": "2026-12-25",
     "issue_no": "NO.27 · 2026.12.25",
     "editor_headline": "动作生成一次前向，智能体先在模型里排练",
