@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2026-12-28",
+    "issue_no": "NO.30 · 2026.12.28",
+    "editor_headline": "人类视频自带动作标签，真机回放 23%→66%",
+    "editor_deck": "今日 2 篇头版 6 篇精选：伪标签协同训出动作标注；0.56M 修正头补上 VLA 一秒延迟。",
+    "route_focus": "人类视频动作标注 / VLA 延迟逐步修正 / 灵巧重定向参考设计 / 全身智能体真机迭代 / 双臂主动观察 / 跨本体功能抓取 / 世界模型物理对齐 / 人形行为基础模型",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 7,
+    "pulse_count": 4,
+    "script": "issues/2026-12-28.js",
+    "json": "issues/2026-12-28.json"
+  },
+  {
     "date": "2026-12-27",
     "issue_no": "NO.29 · 2026.12.27",
     "editor_headline": "自写笔记库上真机，拆主板到位 7.6%→66.2%",
