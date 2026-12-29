@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-29",
+    "issue_no": "NO.31 · 2026.12.29",
+    "editor_headline": "开口改任务不重置：真机指令成功率 24.2%→60.0%",
+    "editor_deck": "今日 2 篇头版 6 篇精选：四智能体 harness 接管 π0.5；经验被编译成可执行工具；关系建模破掉视觉目标捷径。",
+    "route_focus": "口头改任务 harness / 经验编译成工具 / 几何关系破捷径 / 端子插装恢复 / 单片段多步态 / 功能握姿奖励 / 关键点闭式重定向 / 双模触觉仿真",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 7,
+    "pulse_count": 4,
+    "script": "issues/2026-12-29.js",
+    "json": "issues/2026-12-29.json"
+  },
+  {
     "date": "2026-12-28",
     "issue_no": "NO.30 · 2026.12.28",
     "editor_headline": "人类视频自带动作标签，真机回放 23%→66%",
