@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-30",
+    "issue_no": "NO.32 · 2026.12.30",
+    "editor_headline": "真机说话：代码孪生 24/30，人形卖饮料一万单",
+    "editor_deck": "今日 2 篇头版 6 篇精选：智元 X2 在零售 kiosk 无人干预完成一万多单；代码智能体先在自建世界跑通再交给 WAM。",
+    "route_focus": "人形全身 loco-manipulation / 代码引导 WAM / 商用 VLA 落地 / 排练式自改进 / 异步推理调度 / 60Hz 实时推理 / 视觉触觉审计",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-30.js",
+    "json": "issues/2026-12-30.json"
+  },
+  {
     "date": "2026-12-29",
     "issue_no": "NO.31 · 2026.12.29",
     "editor_headline": "开口改任务不重置：真机指令成功率 24.2%→60.0%",
