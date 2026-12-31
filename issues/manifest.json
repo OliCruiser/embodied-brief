@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-31",
+    "issue_no": "NO.33 · 2026.12.31",
+    "editor_headline": "不训机器人只给身体：智能体 163/234",
+    "editor_deck": "2 篇头版 6 篇精选：智能体零训练操作 G1 全身，234 任务解 163；改写视频过八项校验，RoboTwin 29.2%→38.3%。",
+    "route_focus": "零样本全身操作智能体 / 视频-动作数据质检扩增 / 统一技能预训练 / 0.9B 紧凑 WAM / 仿真与策略共演化 / 机器人中心点图 VLA / 第一视角触觉接口 / 特权蒸馏",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2026-12-31.js",
+    "json": "issues/2026-12-31.json"
+  },
+  {
     "date": "2026-12-30",
     "issue_no": "NO.32 · 2026.12.30",
     "editor_headline": "真机说话：代码孪生 24/30，人形卖饮料一万单",
