@@ -1,5 +1,18 @@
 window.__BRIEF_MANIFEST__ = [
   {
+    "date": "2027-01-01",
+    "issue_no": "NO.34 · 2027.01.01",
+    "editor_headline": "9B 学会记事：401 GPU 时追平 27B",
+    "editor_deck": "2 篇头版 6 篇精选：9B 模型 401 GPU 时在 RoboMME 拿下 93.1%；公开数据织出 31B WAM，真机双臂 90%。",
+    "route_focus": "会记忆会推理的机器人 VLM / 公开数据织成的因果 WAM / 零外部预训练人形全身 / 长时程接触基准 / 20 万小时第一人称灵巧 / 触觉双接口 / 10 分钟人形动作库 / 快慢双分支智能体",
+    "lead_count": 2,
+    "radar_count": 6,
+    "wire_count": 8,
+    "pulse_count": 4,
+    "script": "issues/2027-01-01.js",
+    "json": "issues/2027-01-01.json"
+  },
+  {
     "date": "2026-12-31",
     "issue_no": "NO.33 · 2026.12.31",
     "editor_headline": "不训机器人只给身体：智能体 163/234",
